@@ -1,22 +1,416 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>巴公礼宾 1.3 · 启动与操作</title><style>
-*{box-sizing:border-box}html{color-scheme:light dark;--bg:#f8f5ed;--text:#183e35;--key:#875925;--rule:#c3bcab;--pill:#e9e6dd}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.86 -apple-system,"PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere}main{width:min(89%,815px);margin:auto;padding:38px 0 84px}nav,footer{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}footer{border-top:1px solid var(--rule);border-bottom:0;margin-top:40px}a{color:var(--key);text-underline-offset:4px}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.42}h1{font-size:clamp(29px,5vw,43px);margin:38px 0 20px}h2{font-size:24px;margin-top:34px}li{margin-bottom:12px}ol,ul{padding-left:1.35em}code{padding:2px 5px;font-size:.92em;background:var(--pill);border-radius:5px}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--rule);min-width:86px}td:last-child{min-width:165px}th{background:var(--pill)}@media(prefers-color-scheme:dark){html{--bg:#14221d;--text:#edf3ed;--key:#eac994;--rule:#556860;--pill:#2a3a33}}@media print{html{--bg:white;--text:black;--key:#444;--pill:#eee}}
-</style></head><body><main><nav><a href="./">← 巴公礼宾</a><span>SAIG　／　T06　／　#32　　v1.3</span></nav><h1>巴公礼宾 1.3 · 第 32 题评审材料</h1><p><a href="https://github.com/yizhongzhang1227-ops/saig-32-bagong-13/tree/52fa4d5838d20161b03d23c9a70b667f765bb68b">GitHub 源码 · 52fa4d5</a>　<a href="guide.pdf">一页说明</a>　<a href="references.html">AI 引用</a>　<a href="tests.html">复测记录</a></p><p><a href="01.png">早餐寄存</a>　<a href="02.png">英文追问</a>　<a href="03.png">史实出处</a>　<a href="04.png">前台接单</a>　<a href="05.png">人工回复</a>　<a href="poster.png">宣传图</a></p><h2>运行说明</h2>
-<p>适用于第 32 题 1.3 版。请使用 Python 3.9 或更新版本和现代浏览器。基础功能无需安装其他 Python 依赖。此评审网站只展示材料，工作台必须在本机启动。</p>
-<h2>一分钟启动</h2>
-<ol>
-<li>下载 <a href="./source.zip">源码与运行包</a> 或 <a href="./illustrated.zip">含海报的副本</a>，完整解压。两包程序一致。</li>
-<li>进入含有 server.py 的子目录。macOS 可双击「启动巴公礼宾.command」，也可在终端运行 <code>python3 -B server.py --open</code>。Windows 使用 <code>py -3 server.py --open</code>。</li>
-<li>浏览器打开两个视图。住客端位于 <code>http://127.0.0.1:18352/</code>，值班员使用 <code>http://127.0.0.1:18362/</code>。本机已有旧实例时可另选空闲端口，例如 <code>python3 -B server.py --port 19432 --staff 19442</code>，以终端显示为准。</li>
-<li>想强制离线时，在 macOS 终端运行 <code>BAGONG_OFFLINE=1 python3 -B server.py --open</code>。联网问答需由部署者在服务端自行配置可用通道。没有附带 API 密钥。请勿将凭据填入网页或源码。</li>
-</ol>
-<h2>五分钟验收路线</h2>
-<ul>
-<li>问「我周六上午十点一刻才到，还赶得上早餐吗？行李能先放吗？」再问 “What about Monday at the same time?” 验证同一个时刻为何得到不同答案。</li>
-<li>切换中英文，查 Wi-Fi、地铁换乘和步行路线。用「给司机看」展示中文地址。问 “Was this always a hotel?”，打开史料出处。</li>
-<li>查看「酒店动态」的餐饮实拍，点「咨询前台」。在另一浏览器窗口接单、回复，返回住客端查收消息，刷新后再结束服务。即使模型无法连接，仍能操作。</li>
-<li>在独立测试环境中试用前台动态草稿、预览、发布和下架。完整验收样例见 <a href="./examples.html">20 道模拟问答</a>，另有<a href="./guide.pdf">一页演示说明</a>。</li>
-</ul>
-<h2>范围和数据</h2>
-<p>Python 标准库服务、HTML、CSS 与原生 JavaScript。工单只存在服务内存，撤回会清空消息，重启后消失。酒店动态单独保存到本机 JSON，可设置 <code>BAGONG_NEWS_DIR</code> 指定空白测试目录。没有证件上传入口。请使用虚构数据，勿提交任何真实住客资料。</p>
-<p>本程序没有酒店员工认证或真实预订接口，不适合直接部署到公网。英文表达和实体手机尚未在本次评审环境验证。AI 回答可能遗漏条件，营业时间、菜单和设施情况请向酒店核实。</p>
-<footer><a href="./start.html">启动与操作</a><a href="./references.html">AI 引用</a><a href="./tests.html">提交复测</a><a href="./examples.html">20 道样例</a></footer></main></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f36">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="SAIG 2026 第 32 题，巴公房子中英文住客助手。观看双端演示，查看实测截图、复现步骤、模型与资料来源，下载 1.3 版源码。">
+<title>巴公礼宾 1.3 · Bagong Concierge | SAIG 2026 · #32</title>
+<style>
+:root{
+  --paper:#f7f5ee;--card:#fffef9;--pale:#efede2;--ink:#143e34;--text:#233d34;--muted:#53685f;--gold:#825322;--line:#d7d8cd;
+  --dark:#113c33;--cream:#fffef4;--on-dark:#cee1d4;--brass:#f1d09b;--rule:#ffffff36;--focus:#bd6d1d;
+  --serif:"Iowan Old Style","Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;color-scheme:light;
+}
+:root[data-ui="light"]{--paper:#fff;--card:#fff;--pale:#f4f6f8;--ink:#1c2827;--text:#26302f;--muted:#52645f;--gold:#714d22;--line:#dadddc;--dark:#263832}
+:root[data-ui="dark"]{--paper:#111816;--card:#18231f;--pale:#21312b;--ink:#f0f6ef;--text:#e6ede7;--muted:#bbcfc5;--gold:#f1d09b;--line:#3b4c45;--dark:#102d26;--focus:#ffda94;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-block-start:16px}
+body{margin:0;color:var(--text);background:var(--paper);text-rendering:optimizeLegibility}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+img{max-width:100%;display:block}
+svg{width:1.2em;height:1.2em;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1180px,91%);margin-inline:auto}
+.brand,.brandline,.navlinks,.actions,.row,.watch,.toolbar,.appearance,.btn,.facts,.foot,.iconline,.asset,.modes{display:flex;align-items:center}
+.brandline,.watch,.row,.foot,.toolbar,.asset{justify-content:space-between}
+.no-js,.js .if-no-js,[hidden]{display:none!important}
+.js .if-js{display:flex}
+.if-js{display:none}
+.skip{position:absolute;left:-120vw;top:12px;padding:6px 18px;border-radius:20px;background:var(--card);color:var(--text);z-index:4}
+.skip:focus{left:24px}
+.mast{background:var(--dark);color:var(--cream);--focus:#fbd496}
+.brandline{min-height:82px;gap:18px;border-bottom:1px solid var(--rule)}
+.brand{gap:12px;line-height:1.1}
+.crest{width:42px;height:48px;color:var(--brass)}
+.brand strong{display:block;font:600 21px/1.2 var(--serif);letter-spacing:.19em}
+.brand small{display:block;font:500 10px/1.35 Georgia,serif;letter-spacing:.13em;color:var(--brass);margin-top:4px}
+.navlinks{gap:clamp(15px,2.3vw,32px);font-size:14px}
+.navlinks>a:hover,.watch a:hover{color:var(--brass)}
+.modes{gap:13px}
+.appearance,.lang{font-size:13px;border:1px solid var(--rule);min-height:35px;border-radius:24px}
+.appearance{gap:7px;position:relative;padding:5px 12px}
+.appearance select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.appearance:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.lang{padding:5px 13px}
+.appearance:hover,.lang:hover{background:#ffffff15}
+.hero{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.55fr);align-items:center;gap:clamp(32px,4.2vw,68px);padding-block:clamp(36px,4.2vw,66px) clamp(31px,3.2vw,46px)}
+.kicker,.marker{display:flex;align-items:center;gap:12px;font:600 12px/1.4 Georgia,serif;letter-spacing:.16em;color:var(--brass)}
+.kicker:before,.marker:before{content:"";display:block;height:1px;width:31px;background:currentColor}
+h1{color:var(--cream);font:600 clamp(52px,5.2vw,76px)/1.18 var(--serif);letter-spacing:.065em;margin:17px 0 12px}
+:lang(en) h1{font-size:clamp(45px,4.8vw,66px);letter-spacing:-.025em;line-height:1.04}
+.subtitle{font:600 clamp(20px,1.66vw,25px)/1.5 var(--serif)}
+:lang(en) .subtitle{font:500 19px/1.4 Georgia,serif}
+.dek{color:var(--on-dark);margin:14px 0 24px;font-size:16px;line-height:1.85;max-width:28em}
+:lang(en) .dek{line-height:1.56}
+.actions{gap:10px;flex-wrap:wrap}
+.btn{gap:9px;padding:12px 21px;border-radius:32px;font-size:15px;font-weight:550;line-height:1.45;border:1px solid var(--rule);justify-content:center;transition:background .16s}
+.btn.primary{color:#15382d;background:var(--brass);border-color:var(--brass)}
+.btn:hover{background:#ffffff14}
+.btn.primary:hover{background:#fae2b7}
+.facts{margin-top:19px;font:13px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;gap:11px;flex-wrap:wrap;color:var(--on-dark)}
+.facts i{height:10px;width:1px;background:var(--rule)}
+.facts a:hover{text-decoration:underline;text-underline-offset:4px}
+.player{position:relative;background:#061413;border-radius:19px;aspect-ratio:16/9;overflow:hidden;outline:1px solid var(--rule);box-shadow:0 15px 40px #05251f36}
+video{width:100%;height:100%;inset:0;position:absolute;display:block;background:#061413;object-fit:contain}
+.poster{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#09251ed9 0%,#05291c27 40%,#05291c0a 75%),url(./cover.png) 50% 51%/cover;color:white;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(18px,2.4vw,33px);text-align:left}
+.poster:focus-visible{outline-offset:-6px}
+.play{display:flex;align-items:center;gap:15px;font-size:20px;font-weight:600;text-shadow:0 1px 8px #05251f9e}
+.playmark{border-radius:50%;display:grid;place-items:center;width:55px;height:55px;background:var(--cream);color:var(--dark);box-shadow:0 3px 15px #05251f26;transition:transform .18s}
+.playmark svg{fill:currentColor;stroke:none;width:27px;height:27px;margin-left:3px}
+.poster:hover .playmark{transform:scale(1.07)}
+.duration{position:absolute;bottom:clamp(25px,3vw,42px);right:clamp(18px,2.3vw,30px);border:1px solid #ffffff36;border-radius:8px;background:#0d211bcc;padding:3px 9px;font-size:14px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.watch{gap:12px;color:var(--on-dark);font-size:14px;margin-top:16px;flex-wrap:wrap}
+.watch a,.iconline{gap:8px}
+.watch a{display:flex;align-items:center;font-weight:550;color:var(--cream)}
+.watch .iconline svg{color:var(--brass)}
+#problem{margin-top:12px;font-size:14px;color:var(--brass)}
+.chapter{padding-block:46px;border-bottom:1px solid var(--line)}
+.marker{color:var(--gold);font-size:11px;margin-bottom:10px}
+.marker:before{width:21px}
+h2{font:600 clamp(26px,2.4vw,36px)/1.35 var(--serif);color:var(--ink);letter-spacing:.04em}
+:lang(en) h2{letter-spacing:-.014em}
+.row{gap:14px;flex-wrap:wrap;align-items:flex-end}
+.textlink{font-size:14px;display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:550}
+.textlink:hover{text-decoration:underline;text-underline-offset:4px}
+.cases{margin-top:26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.case{padding-inline:clamp(18px,2.8vw,44px);border-left:1px solid var(--line)}
+.case:first-child{padding-left:0;border:none}
+.case:last-child{padding-right:0}
+h3{color:var(--ink);font:600 20px/1.5 var(--serif);letter-spacing:.02em}
+.case svg{color:var(--gold);width:25px;height:25px}
+.case p{font-size:15px;line-height:1.83;margin-top:10px;color:var(--muted)}
+.case .iconline{gap:11px}
+.case sup{font:600 12px/1.2 Georgia,serif;color:var(--gold);vertical-align:super}
+.gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px;margin-top:24px}
+.shot{display:block;background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:transform .2s,border-color .2s}
+.shot:hover{border-color:var(--gold);transform:translateY(-3px)}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:contain;background:var(--pale);border-bottom:1px solid var(--line)}
+.shot span{display:flex;gap:9px;align-items:center;padding:12px 13px;color:var(--text);font-size:14px;font-weight:550}
+.shot small{font:italic 17px/1 Georgia;color:var(--gold)}
+.shot b{font-weight:500}
+.shot svg{margin-left:auto;width:16px;height:16px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);margin-top:13px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin:20px 0 28px}
+.asset{gap:15px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:550}
+.asset:hover{color:var(--gold)}
+.asset .iconline{gap:12px;flex:1}
+.asset .iconline svg{width:21px;height:21px;color:var(--gold)}
+.asset small{color:var(--muted);font:13px/1.4 Georgia,serif;letter-spacing:.06em}
+.asset>svg{color:var(--gold)}
+.notice{border-radius:16px;background:var(--pale);padding:22px 26px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px}
+.notice p{font-size:14px;line-height:1.9;color:var(--muted)}
+.notice h3{font-size:18px}
+.notice a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.notice code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+.foot{flex-wrap:wrap;gap:10px;padding-block:27px 40px;color:var(--muted);font-size:13px}
+.commits{min-width:0;line-height:1.78}.foot code{font:12px ui-monospace,monospace;letter-spacing:.008em;overflow-wrap:anywhere}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:min(97vw,1600px);width:max-content;max-height:96dvh;padding:12px;border-radius:16px}
+dialog::backdrop{background:#041611de}
+#full{display:block;width:auto;max-width:100%;max-height:calc(94dvh - 86px);object-fit:contain;margin:auto;border-radius:8px}
+.toolbar{gap:10px;padding:10px 3px 0;flex-wrap:wrap}
+.toolbar strong{font-weight:550}
+.toolbar div{display:flex;gap:8px;align-items:center}
+.toolbar button{padding:8px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center}
+.toolbar button:hover{background:var(--pale)}
+@media(max-width:1050px){
+  .hero{gap:27px;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+  .gallery{gap:10px}.shot span{gap:6px;padding:10px;font-size:13px}
+  .btn{padding:10px 15px;font-size:14px}.dek{margin-bottom:20px;font-size:15px}
+  .brandline{min-height:74px}.watch{font-size:13px}
+}
+@media(max-width:810px){
+  .wrap{width:min(91%,680px)}
+  .hero{grid-template-columns:1fr;gap:25px;padding-block:30px}
+  h1{font-size:52px;margin:12px 0 7px}
+  :lang(en) h1{font-size:52px}
+  .dek{max-width:none;line-height:1.65;margin:9px 0 17px}
+  .facts{margin-top:12px}
+  .navlinks>a{display:none}
+  .cases{grid-template-columns:1fr;margin-top:18px}
+  .case,.case:first-child,.case:last-child{padding:16px 0;border:0;border-top:1px solid var(--line)}
+  .case:first-child{border-top:0;padding-top:0}
+  .case:last-child{padding-bottom:0}
+  .case p{margin-top:5px}
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .chapter{padding-block:32px}
+  .files{gap:0 23px}
+  .notice{grid-template-columns:1fr;gap:5px}
+}
+@media(max-width:560px){
+  .brandline{min-height:67px;gap:8px}.brand{gap:8px}.brand strong{font-size:17px}.brand small{font-size:8px}
+  .crest{width:32px;height:39px}.modes{gap:6px}.lang,.appearance{font-size:12px;min-height:32px;padding:4px 9px}
+  .appearance{gap:5px}.kicker{font-size:11px}.subtitle{font-size:20px}
+  .hero{gap:18px;padding-block:25px}
+  h1{font-size:46px}
+  :lang(en) h1{font-size:43px}
+  .play{font-size:16px;gap:10px}.playmark{width:43px;height:43px}.playmark svg{width:22px;height:22px}
+  .watch{align-items:flex-start;gap:8px;margin-top:11px;font-size:12px}.duration{bottom:24px;font-size:12px}
+  .row{gap:10px}.gallery{grid-template-columns:1fr 1fr;gap:12px}
+  .files{grid-template-columns:1fr;margin:7px 0 20px}
+  .asset{font-size:15px;padding:13px 0;gap:8px}
+  .asset .iconline{gap:8px}.asset small{font-size:12px}.notice{padding:16px}
+  .foot{align-items:flex-start;flex-direction:column}
+  .toolbar strong{font-size:13px}.toolbar button{padding:6px}.toolbar div{gap:5px}
+}
+@media(max-width:365px){.brand small{display:none}.brand strong{font-size:16px}.actions{gap:7px}.btn{font-size:13px;padding:10px 14px}.facts{font-size:12px;gap:7px}.shot span{padding:9px 7px;font-size:12px}.shot small{font-size:14px}.shot svg{width:14px}.gallery{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8M8 17h5"/></symbol>
+  <symbol id="package" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16H3V3h12v2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 2v14"/></symbol>
+  <symbol id="talk" viewBox="0 0 24 24"><path d="M5 17H3V4h18v13h-8l-4 4v-4zM7 9h10M7 12h7"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v5a5 5 0 0 1-5 5h-4M3 12h4v6H5q-2 0-2-2zM21 12h-4v6h2q2 0 2-2z"/></symbol>
+  <symbol id="window" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9h16v12M2 9l10-7 10 7M8 21v-6a4 4 0 1 1 8 0v6M12 6v.3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-7 5 6 3-3 4 4M16 8a1.5 1.5 0 1 0 0 .1Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 4h16v16H4zm3 8 3 3 7-7"/></symbol>
+</svg>
+<a class="skip" href="#film" data-en="Skip to the video">跳至演示视频</a>
+<div class="mast">
+  <header class="wrap brandline">
+    <div class="brand">
+      <svg viewBox="0 0 50 56" class="crest" aria-hidden="true">
+        <path d="M1 54V25a24 24 0 1 1 48 0v29Z" stroke-width="1"/>
+        <path d="M5 50V25a20 20 0 1 1 40 0v25Z" stroke-width=".7"/>
+        <path d="M10 41h30M12 38h26M13 38a12 12 0 1 1 24 0M22 23h6M25 23v3M17 34q1-3 4-4"/>
+        <path d="m25 11 1.3 3.6L30 16l-3.7 1.3L25 21l-1.3-3.7L20 16l3.7-1.4Z" fill="currentColor" stroke-width=".5"/>
+      </svg>
+      <div><strong>巴公礼宾</strong><small>BAGONG CONCIERGE</small></div>
+    </div>
+    <nav class="navlinks" aria-label="评审导航" data-en-label="Review navigation">
+      <a href="#screens" data-en="Screenshots">实测截图</a>
+      <a href="#materials" data-en="Materials">评审材料</a>
+      <a href="./start.html" data-en="Run locally">运行说明</a>
+      <div class="modes if-js">
+        <label class="appearance">
+          <svg aria-hidden="true"><use href="#theme"/></svg><span data-en="Theme">外观</span>
+          <select id="theme-menu" aria-label="外观" data-en-label="Theme">
+            <option value="system" data-en="System">跟随系统</option><option value="light" data-en="Light">浅色（白）</option>
+            <option value="dark" data-en="Dark">深色（黑）</option><option value="native" data-en="Original" selected>原生风格</option>
+          </select>
+        </label>
+        <button class="lang" id="locale" lang="en">EN</button>
+      </div>
+    </nav>
+  </header>
+  <section class="wrap hero">
+    <div>
+      <div class="kicker">SAIG 2026　/　T06　/　#32</div>
+      <h1 data-en="Bagong Concierge">巴公礼宾</h1>
+      <p class="subtitle" data-en="Bilingual guest assistant for Bagong House">巴公房子中英文住客助手</p>
+      <p class="dek" data-en="Ask about your stay in Chinese or English, trace the story of Hankou’s red-brick landmark, or reach a staff member at the demo desk.">从机场到汉口的红砖街角，住客可以用中英文问路、查早餐时段、读老房子的故事，也可以一键转前台。</p>
+      <div class="actions">
+        <a class="btn primary" href="./source.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Source ZIP">下载源码包</span></a>
+        <a class="btn" href="./guide.pdf"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="One-page guide">一页说明</span></a>
+      </div>
+      <div class="facts"><span data-en="Local demo">本机双端演示</span><i></i><span>v1.3</span><i></i><a href="https://github.com/yizhongzhang1227-ops/saig-32-bagong-13/tree/52fa4d5838d20161b03d23c9a70b667f765bb68b" rel="noreferrer" target="_blank">Git · 52fa4d5 ↗</a></div>
+    </div>
+    <figure id="film">
+      <div class="player">
+        <video id="demo" playsinline controls poster="./cover.png" preload="none" aria-label="第 32 题产品演示，普通话旁白和中文字幕" data-en-label="Project 32 demonstration with Mandarin narration and Chinese subtitles">
+          <source src="./demo.mp4" type="video/mp4">
+          <a href="./demo.mp4" data-en="Open the video">打开演示视频</a>
+        </video>
+        <button id="start-video" class="poster if-js"><span class="play"><span class="playmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></span><span data-en="Play the demo">播放演示</span></span><span class="duration">04:15</span></button>
+      </div>
+      <figcaption class="watch">
+        <span class="iconline"><svg aria-hidden="true"><use href="#sound"/></svg><span data-en="Mandarin narration · Chinese subtitles">普通话旁白 · 中文字幕</span></span>
+        <a href="./demo.mp4" download><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download video">下载视频</span></a>
+      </figcaption>
+      <div class="watch"><a href="./narration.txt" data-en="Timed transcript">分段讲稿</a><a href="./sound.json" data-en="Audio checks">38 段音轨核验</a></div><p id="problem" role="alert" hidden data-en="Playback failed. Open the downloaded MP4 in a local player.">如无法在线播放，请下载 MP4 后用本地播放器打开。</p>
+    </figure>
+  </section>
+</div>
+<main class="wrap">
+  <section class="chapter" id="overview">
+    <div class="row">
+      <div>
+        <p class="marker">01　/　GUEST JOURNEY</p>
+        <h2 data-en="Three things to try">三步体验住客服务</h2>
+      </div>
+      <a class="textlink" href="./examples.html"><span data-en="20 sample questions">20 道模拟问答</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="cases">
+      <article class="case">
+        <h3 class="iconline"><svg aria-hidden="true"><use href="#talk"/></svg><span data-en="Switch languages">跨语言追问</span></h3>
+        <p><span data-en="Ask whether breakfast is still served at 10:15 on Saturday. Then ask “What about Monday at the same time?” Breakfast ends at 10:30 on Saturday and 10:00 on Monday.">先问「周六 10:15 还赶得上早餐吗？」再问 “What about Monday at the same time?” 周六 10:30 结束，周一 10:00 结束。</span> <sup><a href="./references.html">[3]</a></sup></p>
+      </article>
+      <article class="case">
+        <h3 class="iconline"><svg aria-hidden="true"><use href="#window"/></svg><span data-en="Explore the history">查建筑史料</span></h3>
+        <p><span data-en="Ask “Was this always a hotel?” Open the sources below the reply to see how the apartment building, completed in 1910, reopened as a hotel in 2024.">输入 “Was this always a hotel?”，点开回答下方的史料，核对这座 1910 年落成的公寓如何在 2024 年变成酒店。</span> <sup><a href="./references.html">[4, 5]</a></sup></p>
+      </article>
+      <article class="case">
+        <h3 class="iconline"><svg aria-hidden="true"><use href="#help"/></svg><span data-en="Hand off to reception">转给前台</span></h3>
+        <p data-en="Open Hotel news, view the dinner photos, then tap Ask reception. On the desk page, accept the request, reply to a new message and close the ticket.">在「酒店动态」打开巴公小酒馆的晚餐实拍，点「咨询前台」。进入工作台接单，回复住客的新留言，再结束服务。</p>
+      </article>
+    </div>
+  </section>
+  <section class="chapter" id="screens">
+    <div class="row">
+      <div>
+        <p class="marker">02　/　ON SCREEN</p>
+        <h2 data-en="Guest and reception screens">住客端与前台实测</h2>
+      </div>
+      <span class="hint" data-en="Select a screenshot to enlarge">点击截图查看大图</span>
+    </div>
+    <div class="gallery">
+      <a class="shot" href="./01.png"><img src="./01.png" alt="住客端截图一" data-en-alt="Guest view one"><span><small>01</small><b data-en="Breakfast and bags">早餐与寄存</b><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot" href="./02.png?v=airport"><img src="./02.png?v=airport" alt="住客端截图二" data-en-alt="Guest view two"><span><small>02</small><b data-en="Airport transfer">英文换乘问答</b><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot" href="./03.png"><img src="./03.png" alt="住客端截图三" data-en-alt="Guest view three"><span><small>03</small><b data-en="History and sources">建筑史出处</b><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot" href="./04.png"><img src="./04.png" alt="前台工作台截图一" data-en-alt="Reception view one"><span><small>04</small><b data-en="Request accepted">前台接单</b><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+      <a class="shot" href="./05.png"><img src="./05.png" alt="前台工作台截图二" data-en-alt="Reception view two"><span><small>05</small><b data-en="Reception reply">人工回复</b><svg aria-hidden="true"><use href="#expand"/></svg></span></a>
+    </div>
+  </section>
+  <section class="chapter" id="materials">
+    <div class="row">
+      <div>
+        <p class="marker">03　/　REVIEW MATERIALS</p>
+        <h2 data-en="Review materials">评审材料</h2>
+      </div>
+      <a class="textlink" href="./start.html"><span data-en="How to run the app">本机运行与限制</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="files">
+      <a class="asset" href="./source.zip" download><span class="iconline"><svg aria-hidden="true"><use href="#package"/></svg><span data-en="Source and runnable app">项目源码与运行包</span></span><small>ZIP</small><svg aria-hidden="true"><use href="#download"/></svg></a>
+      <a class="asset" href="./illustrated.zip" download><span class="iconline"><svg aria-hidden="true"><use href="#package"/></svg><span data-en="App with poster">原包与宣传图</span></span><small>ZIP</small><svg aria-hidden="true"><use href="#download"/></svg></a>
+      <a class="asset" href="./guide.pdf"><span class="iconline"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="One-page demo guide">一页演示说明</span></span><small>PDF</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="asset" href="./poster.png"><span class="iconline"><svg aria-hidden="true"><use href="#photo"/></svg><span data-en="Project poster">独立宣传图</span></span><small>PNG</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="asset" href="./tests.html"><span class="iconline"><svg aria-hidden="true"><use href="#check"/></svg><span data-en="Checks and limitations">测试摘要与已知限制</span></span><small>HTML</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="asset" href="./examples.html"><span class="iconline"><svg aria-hidden="true"><use href="#talk"/></svg><span data-en="20 sample questions">20 道模拟问答</span></span><small>HTML</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="asset" href="./references.html"><span class="iconline"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="AI and references">AI 使用与引用</span></span><small>HTML</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="asset" href="./start.html"><span class="iconline"><svg aria-hidden="true"><use href="#file"/></svg><span data-en="Setup and operation">启动与操作指南</span></span><small>HTML</small><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <aside class="notice">
+      <h3 data-en="AI and privacy">模型与隐私</h3>
+      <div>
+        <p><span data-en="Offline replies use bilingual reference cards. When configured and enabled, DeepSeek V4.1 Flash 1214">离线时使用本地双语资料卡。联网配置并启用后，DeepSeek V4.1 Flash 1214</span> <a href="./references.html">[1]</a> <span data-en="writes replies in both languages. Local checks handle breakfast times and keep a fallback answer if the gateway fails.">生成中英回答。早餐时段由本机核算，模型超时或校验失败时保留本地答案。</span></p>
+        <p><span data-en="The cover illustration was generated with OpenAI image tools">封面插画由 OpenAI 图像工具</span> <a href="./references.html">[2]</a> <span data-en="during production. The dinner photographs show the restaurant on 18 December 2026.">制作。晚餐实拍记录 2026 年 12 月 18 日当晚的餐桌。</span></p>
+        <p data-en="The video features the local Mandarin voice Tingting [6]. One answer in a separate six-question test used the model. Five fell back to local information, including a missed accessibility question.">影片采用 macOS 普通话语音 Tingting [6]。独立六问测试中一次使用模型、五次回退，涉及轮椅通行的复合问题出现漏答，详见测试摘要。</p>
+        <p data-en="The guest and reception pages run on one computer. No identity documents are collected. Staff messages stay out of model requests. This independent prototype does not process live hotel bookings.">住客端和前台工作台在同一台电脑运行。演示不收集证件，人工留言不交给模型。作品为独立原型，未接入酒店预订系统。</p>
+      </div>
+    </aside>
+  </section>
+  <footer class="foot">
+    <span data-en="SAIG 2026 · T06 · Project 32 · Bagong Concierge 1.3">SAIG 2026　/　T06　/　第 32 题　·　巴公礼宾 1.3</span>
+    <div class="commits">
+      <div><span data-en="Public release">公开交付版</span>　<code>52fa4d5838d20161b03d23c9a70b667f765bb68b</code></div>
+      <div><span data-en="Local build">本机原版</span>　<code>24cf0b13e4717c77870be3e7a66a45e69a0f7ffe</code></div>
+      <div><span data-en="Identical source tree">两版文件树一致</span>　<code>18f62095</code></div>
+    </div>
+  </footer>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+  <img id="full" alt="">
+  <div class="toolbar">
+    <strong id="caption"></strong>
+    <div>
+      <button id="prev" type="button" aria-label="上一张" data-en-label="Previous image"><svg aria-hidden="true"><use href="#left"/></svg></button>
+      <button id="next" type="button" aria-label="下一张" data-en-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <a class="textlink" id="original" href="./01.png" target="_blank" rel="noreferrer"><span data-en="Open">原图</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="exit" type="button" aria-label="关闭" data-en-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const root=document.documentElement;
+  const scheme=matchMedia('(prefers-color-scheme: dark)');
+  const pref='bagong.review.appearance.v1';
+  const apply=()=>{
+    const m=$('theme-menu').value;
+    if(m==='native')root.removeAttribute('data-ui');
+    else root.dataset.ui=m==='system'?(scheme.matches?'dark':'light'):m;
+  };
+  try{const saved=localStorage.getItem(pref);if(['native','light','dark','system'].includes(saved))$('theme-menu').value=saved}catch{}
+  apply();
+  $('theme-menu').onchange=()=>{
+    try{localStorage.setItem(pref,$('theme-menu').value)}catch{}
+    apply();
+  };
+  if(scheme.addEventListener)scheme.addEventListener('change',apply);
+  const translations=[];
+  for(const [key,attr] of [['data-en',''],['data-en-label','aria-label'],['data-en-alt','alt']]){
+    document.querySelectorAll('['+key+']').forEach(el=>{
+      translations.push({el,attr,zh:attr?el.getAttribute(attr):el.textContent,en:el.getAttribute(key)});
+    });
+  }
+  $('locale').onclick=()=>{
+    const en=!root.lang.startsWith('en');
+    root.lang=en?'en':'zh-CN';
+    translations.forEach(({el,attr,zh,en:english})=>{
+      if(attr)el.setAttribute(attr,en?english:zh);else el.textContent=en?english:zh;
+    });
+    $('locale').textContent=en?'中':'EN';
+    $('locale').lang=en?'zh-CN':'en';
+  };
+  const video=$('demo');
+  const poster=$('start-video');
+  const onStart=()=>{poster.hidden=true; $('problem').hidden=true};
+  video.addEventListener('playing',onStart);
+  video.addEventListener('play',onStart);
+  video.addEventListener('ended',()=>{poster.hidden=false});
+  video.addEventListener('error',()=>{$('problem').hidden=false});
+  poster.onclick=async()=>{
+    poster.hidden=true;
+    try{
+      video.muted=false;
+      await video.play();
+    }catch{ $('problem').hidden=false; }
+  };
+  const viewer=$('viewer');
+  const images=[...document.querySelectorAll('.shot')];
+  let i=0;
+  function show(index){
+    i=(index+images.length)%images.length;
+    const img=images[i].querySelector('img');
+    $('full').src=img.getAttribute('src');
+    $('full').alt=img.alt;
+    $('caption').textContent=img.alt+' · '+(i+1)+' / '+images.length;
+    $('original').href=img.getAttribute('src');
+  }
+  if(typeof viewer.showModal==='function'){
+    images.forEach((el,index)=>el.onclick=e=>{
+      if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;
+      e.preventDefault();show(index);viewer.showModal();
+    });
+    $('prev').onclick=()=>show(i-1);
+    $('next').onclick=()=>show(i+1);
+    $('exit').onclick=()=>viewer.close();
+    viewer.onkeydown=e=>{
+      if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}
+      if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}
+    };
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+{
+  "filename": "SAIG-32-巴公礼宾-1.3-有声演示.mp4",
+  "sha256": "faa03525ac15b8feb65a5c32fe181f2d2f1a9868625163368e69ff26982fcb83",
+  "bytes": 15566522,
+  "seconds": 255.41666666666666,
+  "audio_seconds": 255.417,
+  "codec": "H.264, 1920×1080, 24 fps + AAC LC, 48 kHz, mono",
+  "voice": "Apple macOS Tingting, zh_CN, say -r 222",
+  "integrated_LUFS": -16.0,
+  "true_peak_dBTP": -1.7,
+  "subtitles": "burned-in simplified Chinese",
+  "chapters": [
+    {
+      "key": "open",
+      "section": "产品实录 [2]",
+      "first_s": 0.15,
+      "last_s": 6.45,
+      "start": 0,
+      "end": 7.167,
+      "dBFS": -16.2,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "welcome",
+      "section": "住客首页",
+      "first_s": 0.15,
+      "last_s": 4.05,
+      "start": 7.167,
+      "end": 11.917,
+      "dBFS": -16.3,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "type",
+      "section": "入住前咨询",
+      "first_s": 0.2,
+      "last_s": 4.05,
+      "start": 11.917,
+      "end": 18.0,
+      "dBFS": -17.5,
+      "source_correlation": 0.9997
+    },
+    {
+      "key": "early",
+      "section": "早餐与寄存·节选",
+      "first_s": 0.15,
+      "last_s": 6.3,
+      "start": 18.0,
+      "end": 25.75,
+      "dBFS": -16.6,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "model",
+      "section": "回答来源",
+      "first_s": 0.15,
+      "last_s": 5.25,
+      "start": 25.75,
+      "end": 31.75,
+      "dBFS": -16.0,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "eng",
+      "section": "切换语言",
+      "first_s": 0.2,
+      "last_s": 4.1,
+      "start": 31.75,
+      "end": 38.667,
+      "dBFS": -17.6,
+      "source_correlation": 0.9995
+    },
+    {
+      "key": "monday",
+      "section": "周一追问·节选",
+      "first_s": 0.2,
+      "last_s": 4.35,
+      "start": 38.667,
+      "end": 46.417,
+      "dBFS": -18.2,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "local",
+      "section": "本地模式",
+      "first_s": 0.15,
+      "last_s": 4.7,
+      "start": 46.417,
+      "end": 52.583,
+      "dBFS": -17.2,
+      "source_correlation": 0.9997
+    },
+    {
+      "key": "arrival",
+      "section": "到店安排 [3]",
+      "first_s": 0.15,
+      "last_s": 6.05,
+      "start": 52.583,
+      "end": 59.417,
+      "dBFS": -16.3,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "wifi",
+      "section": "酒店设施",
+      "first_s": 0.15,
+      "last_s": 5.65,
+      "start": 59.417,
+      "end": 65.833,
+      "dBFS": -16.0,
+      "source_correlation": 0.9995
+    },
+    {
+      "key": "transfer4",
+      "section": "英文换乘·节选",
+      "first_s": 0.2,
+      "last_s": 5.7,
+      "start": 65.833,
+      "end": 74.833,
+      "dBFS": -17.8,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "enhanced",
+      "section": "模型补充 [1]",
+      "first_s": 0.15,
+      "last_s": 5.1,
+      "start": 74.833,
+      "end": 80.667,
+      "dBFS": -15.9,
+      "source_correlation": 0.9995
+    },
+    {
+      "key": "taxi",
+      "section": "中文地址卡",
+      "first_s": 0.2,
+      "last_s": 5.85,
+      "start": 80.667,
+      "end": 87.25,
+      "dBFS": -16.6,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "around",
+      "section": "周边散步",
+      "first_s": 0.15,
+      "last_s": 5.05,
+      "start": 87.25,
+      "end": 93.833,
+      "dBFS": -16.9,
+      "source_correlation": 1.0
+    },
+    {
+      "key": "history",
+      "section": "历史与出处 [4]",
+      "first_s": 0.15,
+      "last_s": 5.7,
+      "start": 93.833,
+      "end": 100.25,
+      "dBFS": -15.8,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "tea",
+      "section": "茶港故事 [5]",
+      "first_s": 0.2,
+      "last_s": 5.45,
+      "start": 100.25,
+      "end": 106.417,
+      "dBFS": -15.9,
+      "source_correlation": 0.9995
+    },
+    {
+      "key": "privacy",
+      "section": "隐私拦截",
+      "first_s": 0.2,
+      "last_s": 5.75,
+      "start": 106.417,
+      "end": 112.917,
+      "dBFS": -15.9,
+      "source_correlation": 0.9997
+    },
+    {
+      "key": "news",
+      "section": "酒店动态 实拍",
+      "first_s": 0.2,
+      "last_s": 5.3,
+      "start": 112.917,
+      "end": 118.917,
+      "dBFS": -15.9,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "photo",
+      "section": "照片与菜单 实拍",
+      "first_s": 0.15,
+      "last_s": 5.15,
+      "start": 118.917,
+      "end": 124.833,
+      "dBFS": -16.6,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "join",
+      "section": "一键转接",
+      "first_s": 0.2,
+      "last_s": 5.45,
+      "start": 124.833,
+      "end": 131.0,
+      "dBFS": -16.2,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "message",
+      "section": "新留言",
+      "first_s": 0.2,
+      "last_s": 5.0,
+      "start": 131.0,
+      "end": 137.167,
+      "dBFS": -16.4,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "staff",
+      "section": "前台接单",
+      "first_s": 0.2,
+      "last_s": 5.6,
+      "start": 137.167,
+      "end": 143.5,
+      "dBFS": -16.4,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "reply",
+      "section": "前台回复",
+      "first_s": 0.2,
+      "last_s": 5.35,
+      "start": 143.5,
+      "end": 149.833,
+      "dBFS": -16.3,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "received",
+      "section": "住客回看",
+      "first_s": 0.2,
+      "last_s": 5.6,
+      "start": 149.833,
+      "end": 156.167,
+      "dBFS": -16.4,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "close",
+      "section": "前台结单",
+      "first_s": 0.2,
+      "last_s": 4.85,
+      "start": 156.167,
+      "end": 161.75,
+      "dBFS": -16.1,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "edit",
+      "section": "店内维护",
+      "first_s": 0.2,
+      "last_s": 5.55,
+      "start": 161.75,
+      "end": 168.083,
+      "dBFS": -16.1,
+      "source_correlation": 0.9997
+    },
+    {
+      "key": "folder",
+      "section": "交付目录",
+      "first_s": 0.2,
+      "last_s": 5.35,
+      "start": 168.083,
+      "end": 174.167,
+      "dBFS": -16.2,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "suites",
+      "section": "测试脚本",
+      "first_s": 0.15,
+      "last_s": 3.65,
+      "start": 174.167,
+      "end": 178.583,
+      "dBFS": -16.1,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "tests",
+      "section": "模拟验收",
+      "first_s": 0.2,
+      "last_s": 5.25,
+      "start": 178.583,
+      "end": 184.583,
+      "dBFS": -16.6,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "testscroll",
+      "section": "复测范围",
+      "first_s": 0.2,
+      "last_s": 4.3,
+      "start": 184.583,
+      "end": 189.583,
+      "dBFS": -16.8,
+      "source_correlation": 1.0
+    },
+    {
+      "key": "client",
+      "section": "前端实现",
+      "first_s": 0.2,
+      "last_s": 4.5,
+      "start": 189.583,
+      "end": 197.417,
+      "dBFS": -17.8,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "service",
+      "section": "后端实现",
+      "first_s": 0.2,
+      "last_s": 5.3,
+      "start": 197.417,
+      "end": 205.25,
+      "dBFS": -17.6,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "storage",
+      "section": "保存方式",
+      "first_s": 0.15,
+      "last_s": 5.95,
+      "start": 205.25,
+      "end": 213.083,
+      "dBFS": -16.5,
+      "source_correlation": 0.9996
+    },
+    {
+      "key": "version",
+      "section": "交付版本",
+      "first_s": 0.15,
+      "last_s": 4.55,
+      "start": 213.083,
+      "end": 220.917,
+      "dBFS": -18.1,
+      "source_correlation": 0.9999
+    },
+    {
+      "key": "github",
+      "section": "源码核查",
+      "first_s": 0.2,
+      "last_s": 4.5,
+      "start": 220.917,
+      "end": 228.75,
+      "dBFS": -17.9,
+      "source_correlation": 0.9994
+    },
+    {
+      "key": "summary",
+      "section": "应用边界",
+      "first_s": 0.15,
+      "last_s": 5.9,
+      "start": 228.75,
+      "end": 235.417,
+      "dBFS": -16.2,
+      "source_correlation": 0.9992
+    },
+    {
+      "key": "refs0",
+      "section": "模型与制作 [6]",
+      "first_s": 0.15,
+      "last_s": 5.75,
+      "start": 235.417,
+      "end": 245.417,
+      "dBFS": -18.2,
+      "source_correlation": 0.9998
+    },
+    {
+      "key": "refs1",
+      "section": "信息来源",
+      "first_s": 0.15,
+      "last_s": 5.8,
+      "start": 245.417,
+      "end": 255.417,
+      "dBFS": -17.9,
+      "source_correlation": 0.9983
+    }
+  ]
+}
