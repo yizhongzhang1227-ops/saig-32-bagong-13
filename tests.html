@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>巴公礼宾 1.3 · 提交复测</title><style>
+*{box-sizing:border-box}html{color-scheme:light dark;--bg:#f8f5ed;--text:#183e35;--key:#875925;--rule:#c3bcab;--pill:#e9e6dd}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.86 -apple-system,"PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere}main{width:min(89%,815px);margin:auto;padding:38px 0 84px}nav,footer{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}footer{border-top:1px solid var(--rule);border-bottom:0;margin-top:40px}a{color:var(--key);text-underline-offset:4px}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.42}h1{font-size:clamp(29px,5vw,43px);margin:38px 0 20px}h2{font-size:24px;margin-top:34px}li{margin-bottom:12px}ol,ul{padding-left:1.35em}code{padding:2px 5px;font-size:.92em;background:var(--pill);border-radius:5px}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--rule);min-width:86px}td:last-child{min-width:165px}th{background:var(--pill)}@media(prefers-color-scheme:dark){html{--bg:#14221d;--text:#edf3ed;--key:#eac994;--rule:#556860;--pill:#2a3a33}}@media print{html{--bg:white;--text:black;--key:#444;--pill:#eee}}
+</style></head><body><main><nav><a href="./">← 巴公礼宾</a><span>SAIG　／　T06　／　#32　　v1.3</span></nav><h1>巴公礼宾 1.3 · 第 32 题提交复测</h1>
+<p>2026 年 12 月 19 日，使用 Git 快照 <code>24cf0b13e4717c77870be3e7a66a45e69a0f7ffe</code> 干净导出。测试设备为 Mac，Python 3.9.6、Chrome 159、Node.js 24 和 Playwright 1.62。每组使用独立本地端口和测试数据。以下均为虚构问题与模拟工单。</p>
+<h2>一、离线规则、资料出处与隐私</h2>
+<ul>
+<li>在关闭联网模型的环境运行 <code>python3 -B -m unittest discover -s tests -v</code>，58 项全部通过，包括模拟外部服务故障、错误数字与拒收敏感输入。涉及模型接口的单元测试使用替身。</li>
+<li>另外将 <code>tests/guest20.json</code> 中 10 道中文、10 道英文问题逐条通过住客 HTTP 接口重放。20 道均命中预期主题和关键要点。例子包括周日早餐时段、退房与寄存、从机场到酒店的换乘、巴公房子最初用途和转人工入口。</li>
+<li>此为已知题库的回归成绩。最早开发记录中有 3 题失分，涉及口语化退房、携行李去机场、英文询问建筑前身。修正后这批原题通过，不作为新问题的正确率预测。</li>
+</ul>
+<h2>二、住客与值班员双端联调</h2>
+<p>在两个独立浏览器上下文中运行 <code>tests/visit.cjs</code>。中英文切换、建筑史出处、中文司机地址卡、早餐追问及隐私拦截均通过。虚构证件号码被挡在发送之前，测试观察到 0 次提交请求。</p>
+<p>住客提出客房用品需求并点击转前台，值班员接单并回复。刷新住客页后仍能看到回复。结束服务后，可再开一单并撤回。四种浏览器视口宽度 320、390、1280 和 1360 像素均未观察到横向溢出。</p>
+<h2>三、酒店动态与重启</h2>
+<p>在第二套隔离实例中运行 <code>tests/news.cjs</code>。草稿未对住客展示，发布、编辑和下架后，住客端均看到相应变化。照片切换、英文活动、早餐详情转人工及前台回信通过。</p>
+<p>重启并沿用同一个临时动态目录后，前台共有 5 条，住客端只有 4 条。未发布的测试内容仍仅在前台。匿名工单已清空，符合设计。</p>
+<h2>四、模型通道与异常回退</h2>
+<p>本机赛事桥接连接 DeepSeek V4.1 Flash 1214，请求标识为 <code>deepseek-v4.1-flash-1214</code>。用 <code>tests/probe.py</code> 串行发送六条虚构问题。表内为本轮应用接口的总用时。模型不可用时，接口仍可返回本地资料。</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答来源</th>
+<th align="right">秒</th>
+<th>观察结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>早餐最早时间和退房期限</td>
+<td>本地回退</td>
+<td align="right">13.02</td>
+<td>告知早餐 07:00 开始，退房应在 12:00 前</td>
+</tr>
+<tr>
+<td>追问周日 10:15 是否还能吃早餐</td>
+<td>本地回退</td>
+<td align="right">13.02</td>
+<td>告知仍在供应时段，10:30 结束</td>
+</tr>
+<tr>
+<td>谁出资建造，最初用途是什么</td>
+<td>本地回退</td>
+<td align="right">13.02</td>
+<td>提到巴诺夫兄弟和公寓前身，附 4 项资料</td>
+</tr>
+<tr>
+<td>从天河机场如何转地铁</td>
+<td>模型生成</td>
+<td align="right">5.87</td>
+<td>给出 2 号线到江汉路、换 6 号线至大智路的英文路线，附 3 项资料</td>
+</tr>
+<tr>
+<td>退房后寄存行李是否收费</td>
+<td>本地回退</td>
+<td align="right">13.02</td>
+<td>说明免费寄存，提醒向前台核实取件时间</td>
+</tr>
+<tr>
+<td>能否保证轮椅前往早餐厅全程无台阶</td>
+<td>本地回退</td>
+<td align="right">13.01</td>
+<td>漏答无障碍通行条件，仅给了早餐时段。请联系前台核实具体路线</td>
+</tr>
+</tbody></table>
+<p>此轮有 1 条模型回答、5 条因通道不可用回退。未确定上游故障原因。模型实际使用率和回答内容达标率是两个指标。按问题要点复核，六问中五问满足。补做离线测试，原轮椅复合问题可重现漏答。改问 “Is there a lift or wheelchair access?” 后，页面提示有电梯、轮椅并建议向前台确认全程路线。拆问没有修复原来的漏答。</p>
+<p>另测三条虚构隐私输入。模拟护照号、邮箱被拒收，含房号的测试问句仅本地处理。三条均未发给模型。这不保证过滤所有自由文本中的敏感内容。</p>
+<h2>复现与边界</h2>
+<ul>
+<li>运行 <code>python3 -B -m unittest discover -s tests -v</code> 复测单元与接口逻辑。界面测试另需 Node.js、Playwright 和 Chrome。具体运行方式见源码 README 与测试脚本。</li>
+<li>住客和前台均为本机演示，未对接酒店业务系统。访客请使用虚构数据，勿填写证件、联系方式、真实订单或其他私人信息。资料应以酒店最新确认为准。</li>
+<li>浏览器窄屏模拟没有替代实体手机验证，英文流畅性尚未经酒店母语工作人员评审。模型通道和开放式提问仍可能出现失败。本次未独立验证模型权重或外部服务可用性承诺。</li>
+</ul>
+<footer><a href="./start.html">启动与操作</a><a href="./references.html">AI 引用</a><a href="./tests.html">提交复测</a><a href="./examples.html">20 道样例</a></footer></main></body></html>

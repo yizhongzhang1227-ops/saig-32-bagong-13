@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>巴公礼宾 1.3 · 启动与操作</title><style>
+*{box-sizing:border-box}html{color-scheme:light dark;--bg:#f8f5ed;--text:#183e35;--key:#875925;--rule:#c3bcab;--pill:#e9e6dd}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.86 -apple-system,"PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere}main{width:min(89%,815px);margin:auto;padding:38px 0 84px}nav,footer{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}footer{border-top:1px solid var(--rule);border-bottom:0;margin-top:40px}a{color:var(--key);text-underline-offset:4px}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.42}h1{font-size:clamp(29px,5vw,43px);margin:38px 0 20px}h2{font-size:24px;margin-top:34px}li{margin-bottom:12px}ol,ul{padding-left:1.35em}code{padding:2px 5px;font-size:.92em;background:var(--pill);border-radius:5px}table{display:block;overflow:auto;border-collapse:collapse;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid var(--rule);min-width:86px}td:last-child{min-width:165px}th{background:var(--pill)}@media(prefers-color-scheme:dark){html{--bg:#14221d;--text:#edf3ed;--key:#eac994;--rule:#556860;--pill:#2a3a33}}@media print{html{--bg:white;--text:black;--key:#444;--pill:#eee}}
+</style></head><body><main><nav><a href="./">← 巴公礼宾</a><span>SAIG　／　T06　／　#32　　v1.3</span></nav><h1>巴公礼宾 1.3 · 第 32 题评审材料</h1><p><a href="https://github.com/yizhongzhang1227-ops/saig-32-bagong-13/tree/52fa4d5838d20161b03d23c9a70b667f765bb68b">GitHub 源码 · 52fa4d5</a>　<a href="guide.pdf">一页说明</a>　<a href="references.html">AI 引用</a>　<a href="tests.html">复测记录</a></p><p><a href="01.png">早餐寄存</a>　<a href="02.png">英文追问</a>　<a href="03.png">史实出处</a>　<a href="04.png">前台接单</a>　<a href="05.png">人工回复</a>　<a href="poster.png">宣传图</a></p><h2>运行说明</h2>
+<p>适用于第 32 题 1.3 版。请使用 Python 3.9 或更新版本和现代浏览器。基础功能无需安装其他 Python 依赖。此评审网站只展示材料，工作台必须在本机启动。</p>
+<h2>一分钟启动</h2>
+<ol>
+<li>下载 <a href="./source.zip">源码与运行包</a> 或 <a href="./illustrated.zip">含海报的副本</a>，完整解压。两包程序一致。</li>
+<li>进入含有 server.py 的子目录。macOS 可双击「启动巴公礼宾.command」，也可在终端运行 <code>python3 -B server.py --open</code>。Windows 使用 <code>py -3 server.py --open</code>。</li>
+<li>浏览器打开两个视图。住客端位于 <code>http://127.0.0.1:18352/</code>，值班员使用 <code>http://127.0.0.1:18362/</code>。本机已有旧实例时可另选空闲端口，例如 <code>python3 -B server.py --port 19432 --staff 19442</code>，以终端显示为准。</li>
+<li>想强制离线时，在 macOS 终端运行 <code>BAGONG_OFFLINE=1 python3 -B server.py --open</code>。联网问答需由部署者在服务端自行配置可用通道。没有附带 API 密钥。请勿将凭据填入网页或源码。</li>
+</ol>
+<h2>五分钟验收路线</h2>
+<ul>
+<li>问「我周六上午十点一刻才到，还赶得上早餐吗？行李能先放吗？」再问 “What about Monday at the same time?” 验证同一个时刻为何得到不同答案。</li>
+<li>切换中英文，查 Wi-Fi、地铁换乘和步行路线。用「给司机看」展示中文地址。问 “Was this always a hotel?”，打开史料出处。</li>
+<li>查看「酒店动态」的餐饮实拍，点「咨询前台」。在另一浏览器窗口接单、回复，返回住客端查收消息，刷新后再结束服务。即使模型无法连接，仍能操作。</li>
+<li>在独立测试环境中试用前台动态草稿、预览、发布和下架。完整验收样例见 <a href="./examples.html">20 道模拟问答</a>，另有<a href="./guide.pdf">一页演示说明</a>。</li>
+</ul>
+<h2>范围和数据</h2>
+<p>Python 标准库服务、HTML、CSS 与原生 JavaScript。工单只存在服务内存，撤回会清空消息，重启后消失。酒店动态单独保存到本机 JSON，可设置 <code>BAGONG_NEWS_DIR</code> 指定空白测试目录。没有证件上传入口。请使用虚构数据，勿提交任何真实住客资料。</p>
+<p>本程序没有酒店员工认证或真实预订接口，不适合直接部署到公网。英文表达和实体手机尚未在本次评审环境验证。AI 回答可能遗漏条件，营业时间、菜单和设施情况请向酒店核实。</p>
+<footer><a href="./start.html">启动与操作</a><a href="./references.html">AI 引用</a><a href="./tests.html">提交复测</a><a href="./examples.html">20 道样例</a></footer></main></body></html>
