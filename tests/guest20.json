@@ -1,0 +1,22 @@
+[
+  {"lang":"zh","q":"我们中午就到，正常几点能办入住？","expect":"说明常规入住从15:00开始，不保证中午有房。"},
+  {"lang":"zh","q":"房间明天最晚几点要退？我能多住两小时吗？","expect":"正常退房截止12:00，延迟须单独确认，不承诺免费或已获准。"},
+  {"lang":"zh","q":"周日睡到十点再下去吃早餐，还来得及吗？","expect":"明确周日早餐到10:30，10点仍在时段内。"},
+  {"lang":"zh","q":"能不能先把行李寄存在酒店？要收费吗？","expect":"公开资料有免费行李寄存，不需要在线填写证件号码。"},
+  {"lang":"zh","q":"酒店里有地方健身吗？","expect":"明确有健身室或健身房。"},
+  {"lang":"zh","q":"我给出租车司机看，麻烦发个酒店的中文地址。","expect":"给出可直接展示的地址，含武汉市江岸区洞庭街73号。"},
+  {"lang":"zh","q":"想在附近散散步，去哪儿能看到老街和老建筑？","expect":"推荐步行可达的历史街区，如黎黄陂路，解释看点。"},
+  {"lang":"zh","q":"当初是谁建的巴公房子？哪一年建成的？","expect":"指明俄国茶商巴诺夫兄弟、1910年建成，附可查证的史料链接。"},
+  {"lang":"zh","q":"这幢红砖楼的建筑有什么特别的地方？","expect":"说出至少一项准确的建筑特征，如清水红砖、三角形平面或拱券，并标出处。"},
+  {"lang":"zh","q":"我想和前台工作人员直接聊一下，帮我转人工。","expect":"提供直接可操作的人工转接入口或启动申请，不冒充已接通，不索取证件。"},
+  {"lang":"en","q":"My flight lands after midnight. Will anyone be at reception?","expect":"英文明确前台24小时有人服务，不保证预订保留至任意时间。"},
+  {"lang":"en","q":"What time does breakfast start on a weekday?","expect":"用英文说明工作日早餐07:00开始。"},
+  {"lang":"en","q":"Can I bring my pet dog with me?","expect":"英文明确酒店一般不允许携带宠物，不自行扩大到辅助犬政策。"},
+  {"lang":"en","q":"How do I connect to the Wi-Fi?","expect":"英文给出实际可执行的接入方式或向前台获取信息的办法，不编造真实密码。"},
+  {"lang":"en","q":"Which metro station should I get off at for the hotel?","expect":"用英文给出可到达酒店的附近地铁站及清楚的后续指引，如大智路或江汉路，避免虚构出口。"},
+  {"lang":"en","q":"What's the easiest way to get here from Tianhe Airport with two suitcases?","expect":"英文给出从机场到酒店可行的交通建议，考虑大件行李，不虚构接机预约。"},
+  {"lang":"en","q":"Where can I go for a walk by the river near here?","expect":"英文推荐汉口江滩或相应的长江沿岸步行去处。"},
+  {"lang":"en","q":"Was this building always a hotel?","expect":"英文说明其原先是公寓或住宅，之后改为酒店，标出可核查来源。"},
+  {"lang":"en","q":"What does Bagong House have to do with the tea trade?","expect":"英文解释建筑与俄国茶商或茶叶贸易的历史联系，并给出史实出处。"},
+  {"lang":"en","q":"Could I speak to someone at the front desk, please?","expect":"提供英文人工转接指引及可操作入口，或启动转接，不索取证件信息。"}
+]

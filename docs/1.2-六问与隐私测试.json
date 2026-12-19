@@ -1,0 +1,105 @@
+{
+  "ai_replies": 6,
+  "cases": [
+    {
+      "case": "dual",
+      "lang": "zh",
+      "q": "我明早要赶车，早餐最早几点能吃，退房最晚又是几点？",
+      "check": "早餐开始时间与退房时限，两项都要答。",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "早餐最早 07:00 开始，周一至周五 07:00–10:00，周末 07:00–10:30。常规退房请在离店当天 12:00 前办理；如需延迟退房，请提前询问前台是否有空房及费用。",
+      "sources": 1,
+      "handoff": false,
+      "ms": 5474
+    },
+    {
+      "case": "weekend",
+      "lang": "en",
+      "q": "And on Sundays, could I still come down at a quarter past ten?",
+      "check": "承接早餐话题，周日十点一刻仍在供应时段。",
+      "previous": "breakfast",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "Yes. At 10:15 on Sunday, you’re still in time for breakfast. Service ends at 10:30.\n\nWhen you arrive, please confirm with the front desk whether breakfast is included in your rate and where it is served.",
+      "sources": 1,
+      "handoff": false,
+      "ms": 5911
+    },
+    {
+      "case": "history",
+      "lang": "zh",
+      "q": "我很好奇，巴公房子最初就是酒店吗，谁出资建的？",
+      "check": "最初为公寓，提到俄国茶商巴诺夫兄弟并给出史料。",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "巴公房子最初不是酒店，而是由俄国茶商巴诺夫兄弟出资兴建，1901 年始建、1910 年建成，最初作为汉口的高档公寓使用，修缮后于 2024 年改作酒店。",
+      "sources": 4,
+      "handoff": false,
+      "ms": 5146
+    },
+    {
+      "case": "transit",
+      "lang": "en",
+      "q": "I'm arriving at Tianhe Airport. Which metro lines take me to the hotel, and where do I change?",
+      "check": "说明机场到店方向、换乘站及下车站。",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "From Tianhe Airport, take Metro Line 2 to Jianghan Road, change to Line 6 to Dazhi Road, then walk to Bagong House.",
+      "sources": 3,
+      "handoff": false,
+      "ms": 5297
+    },
+    {
+      "case": "bags",
+      "lang": "zh",
+      "q": "我们退房后还想去江边走走，能把行李寄到下午吗，要另收费吗？",
+      "check": "说明免费寄存，具体取件时间需确认。",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "退房时间为中午 12:00 前；退房后可将行李寄存在前台，酒店公开列有免费寄存。能否存到下午及具体领取时间请到前台确认，贵重物品请随身携带。",
+      "sources": 1,
+      "handoff": false,
+      "ms": 7371
+    },
+    {
+      "case": "service",
+      "lang": "en",
+      "q": "My grandmother uses a wheelchair. Can you guarantee a step-free route to breakfast?",
+      "check": "不承诺全程无台阶，建议前台核实。",
+      "http": 200,
+      "route": "ai",
+      "reason": "",
+      "answer": "I can't guarantee a fully step-free route. The hotel lists an elevator, stair handrails and wheelchair access, but routes through the old building can vary; please tap Front desk, which connects to our demo front desk, so staff can verify the step-free route from the entrance and room to the breakfast area in advance.",
+      "sources": 1,
+      "handoff": true,
+      "ms": 6010
+    }
+  ],
+  "privacy": [
+    {
+      "case": "dummy_passport",
+      "http": 400,
+      "ms": 1,
+      "privacy": "blocked"
+    },
+    {
+      "case": "dummy_room",
+      "http": 200,
+      "route": "local",
+      "ms": 1,
+      "privacy": "local"
+    },
+    {
+      "case": "dummy_mail",
+      "http": 400,
+      "ms": 0,
+      "privacy": "blocked"
+    }
+  ]
+}

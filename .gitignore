@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+*.db*
+*.sqlite*
+*.log
+*.key
+*.pem
+*.xlsx
+*.zip
+*.bundle
+node_modules/
+
+hotel-news.json*
+.bulletin-*.tmp

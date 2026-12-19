@@ -1,0 +1,378 @@
+[
+  {
+    "lang": "zh",
+    "q": "我订了今晚的房，可能凌晨一点才能赶到，前台那会儿还开着吗？",
+    "expect": "前台24小时，不能承诺预订自动保留。",
+    "actual": "公开信息显示前台 24 小时值班。若深夜或次日凌晨抵达，请提前联系酒店确认保留房间及入住日期。",
+    "sources": [
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": true,
+    "passed": true,
+    "reason": "明确24小时和提前确认。"
+  },
+  {
+    "lang": "zh",
+    "q": "下周一早上赶车，最早几点有早饭吃？",
+    "expect": "明确周一早餐7点开始。",
+    "actual": "早餐周一至周五 07:00–10:00，周末（周六、周日）07:00–10:30。中西式单点。是否含早请看订单，用餐地点和加点价格请到店确认。",
+    "sources": [
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "包含周一早七点。"
+  },
+  {
+    "lang": "zh",
+    "q": "这次想带家里的猫一起住，酒店允许吗？",
+    "expect": "一般不允许宠物入住。",
+    "actual": "当前公开预订政策写明不可携带宠物。若有辅助出行需求，请在出发前直接与酒店确认具体安排。",
+    "sources": [
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "说明不可带宠物。"
+  },
+  {
+    "lang": "zh",
+    "q": "酒店的无线网怎么连呀？",
+    "expect": "给出查看接入信息或获取帮助的方法，不虚构密码。",
+    "actual": "酒店公区提供免费 Wi-Fi。请按现场标识选择网络，客房网络名称和密码请查看房内提示或询问前台。",
+    "sources": [
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "说明网络接入及确认方法。"
+  },
+  {
+    "lang": "zh",
+    "q": "带两个孩子从天河机场过来，怎么走比较省事？",
+    "expect": "推荐直达的出租车或网约车等可行选择。",
+    "actual": "去天河机场可从大智路站乘 6 号线到江汉路，换 2 号线，认准开往天河机场的列车。从机场来则反向乘坐，在大智路下车步行到店。若带大件行李，可选择出租车，向司机出示「武汉市江岸区洞庭街 73 号」。请查当日首末班车。",
+    "sources": [
+      {
+        "title": "武汉市政府 · 地标地铁指南",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202501/t20250131_2528060.shtml"
+      },
+      {
+        "title": "武汉市交通运输局 · 机场交通",
+        "url": "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
+      },
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "有出租车选项及地址，但先讲了反方向，建议先答来程。"
+  },
+  {
+    "lang": "zh",
+    "q": "坐地铁到酒店，在哪一站下来比较方便？",
+    "expect": "推荐附近地铁站，给出下车后的指引。",
+    "actual": "可乘地铁 1 号线或 6 号线到大智路站。出站后步行导航至「武汉风貌巴公邸酒店」，江岸区洞庭街 73 号。沿途请以当天路标为准。",
+    "sources": [
+      {
+        "title": "武汉市政府 · 地标地铁指南",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202501/t20250131_2528060.shtml"
+      },
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "给出大智路站、线路及步行导航方法。"
+  },
+  {
+    "lang": "zh",
+    "q": "傍晚想去长江边散步，附近哪里合适？",
+    "expect": "提供汉口江滩等可行的滨江去处。",
+    "actual": "从巴公房子出发，先逛黎黄陂路，再将步行导航设为「汉口江滩码头文化广场」。沿途过街请走人行横道，江滩开放情况以现场告示为准。",
+    "sources": [
+      {
+        "title": "武汉市政府 · 汉口步行路线",
+        "url": "https://3g.wuhan.gov.cn/sy/whyw/202602/t20260215_2730584.shtml"
+      },
+      {
+        "title": "武汉市政府 · 漫游洞庭街",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202405/t20240519_2404215.shtml"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "含可执行的汉口江滩路线。"
+  },
+  {
+    "lang": "zh",
+    "q": "巴公房子以前是做什么用的？",
+    "expect": "指出原为公寓并有可查史料。",
+    "actual": "据武汉市政府《巴公房子复活记》，这栋楼由俄国茶商巴诺夫兄弟出资兴建，1901 年始建，1910 年建成。人们俗称他们为「巴公」，楼名也由此而来。这里最初是汉口的高档公寓，修缮后于 2024 年改作酒店。",
+    "sources": [
+      {
+        "title": "武汉市政府 · 老汉口焕新",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202412/t20241209_2495185.shtml"
+      },
+      {
+        "title": "武汉市政府 · 巴公房子复活记",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "title": "武汉市政府英文网 · 巴公房子修缮",
+        "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml"
+      },
+      {
+        "title": "湖北日报 · 巴公房子焕新为复古酒店",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "原为公寓且附来源。"
+  },
+  {
+    "lang": "zh",
+    "q": "听说这里跟茶叶生意有关，能讲讲吗？",
+    "expect": "讲清与俄国茶商的关系，并提供出处。",
+    "actual": "投资建楼的巴诺夫兄弟是俄国茶商。这座公寓见证了汉口与俄国之间的茶叶贸易。一层万里茶道展览馆陈列有砖茶模具和茶刀，参观前请向前台确认预约时段。\n\n据武汉市政府《巴公房子复活记》，这栋楼由俄国茶商巴诺夫兄弟出资兴建，1901 年始建，1910 年建成。人们俗称他们为「巴公」，楼名也由此而来。这里最初是汉口的高档公寓，修缮后于 2024 年改作酒店。",
+    "sources": [
+      {
+        "title": "武汉市政府英文网 · 巴公房子修缮",
+        "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml"
+      },
+      {
+        "title": "湖北日报 · 巴公房子焕新为复古酒店",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      },
+      {
+        "title": "武汉市政府 · 老汉口焕新",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202412/t20241209_2495185.shtml"
+      },
+      {
+        "title": "武汉市政府 · 巴公房子复活记",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "茶商和贸易关系有出处，第二段重复。"
+  },
+  {
+    "lang": "zh",
+    "q": "前台的电话号码是多少？我想打过去问问。",
+    "expect": "给出可核查的酒店电话或可拨打的直达入口。",
+    "actual": "酒店公开信息列明前台全天值班。点「转前台」可联系本演示的值班人员。实际订单请在酒店柜台或原预订渠道核实。\n\n据武汉市政府《巴公房子复活记》，这栋楼由俄国茶商巴诺夫兄弟出资兴建，1901 年始建，1910 年建成。人们俗称他们为「巴公」，楼名也由此而来。这里最初是汉口的高档公寓，修缮后于 2024 年改作酒店。",
+    "sources": [
+      {
+        "title": "携程 · 武汉风貌巴公邸酒店",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      },
+      {
+        "title": "武汉市政府 · 老汉口焕新",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202412/t20241209_2495185.shtml"
+      },
+      {
+        "title": "武汉市政府 · 巴公房子复活记",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "title": "武汉市政府英文网 · 巴公房子修缮",
+        "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml"
+      },
+      {
+        "title": "湖北日报 · 巴公房子焕新为复古酒店",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      }
+    ],
+    "handoff": true,
+    "passed": false,
+    "reason": "只说演示转接和预订渠道，未给电话；且无关地追加了建筑历史。"
+  },
+  {
+    "lang": "en",
+    "q": "We’ll be in Wuhan by noon. When can we check in?",
+    "expect": "英文告知15:00正常入住，不保证中午入住。",
+    "actual": "Check-in starts at 15:00 and check-out is by 12:00 noon. Reception is open 24 hours. If you arrive early, you can ask to leave your bags free of charge.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "15点及早到寄存。"
+  },
+  {
+    "lang": "en",
+    "q": "I'm catching an afternoon train. What time do I need to check out?",
+    "expect": "英文告知12:00退房截止时间。",
+    "actual": "Please check out by 12:00 noon on the day you leave. If you need more time, ask reception about availability and any extra charge.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "明确中午12点。"
+  },
+  {
+    "lang": "en",
+    "q": "Is breakfast still available at a quarter past ten on Saturday?",
+    "expect": "英文告知周六早餐到10:30，时段覆盖10:15。",
+    "actual": "Breakfast runs from 07:00 to 10:00 on weekdays and until 10:30 at weekends. Chinese and Western dishes are served à la carte. Check your booking to see if breakfast is included, and ask reception for the venue and current prices.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "周末到10:30，含10:15。"
+  },
+  {
+    "lang": "en",
+    "q": "Can I leave my bags here while I go sightseeing?",
+    "expect": "英文确认提供行李寄存。",
+    "actual": "The hotel lists free luggage storage. Before check-in or after check-out, ask reception how long they can keep your bags and when to collect them. Keep valuables with you.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "明确可免费寄存。"
+  },
+  {
+    "lang": "en",
+    "q": "Is there somewhere in the hotel I can work out?",
+    "expect": "英文说明有健身房。",
+    "actual": "The hotel lists a 24-hour gym. Reception can give you directions, explain how to get in and flag any temporary closures.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "给出健身房及时间。"
+  },
+  {
+    "lang": "en",
+    "q": "Can you give me the address in Chinese to show my driver?",
+    "expect": "英文回答中附中文洞庭街73号。",
+    "actual": "Show your driver this note for Hotel Banov Townscape Wuhan at 73 Dongting Street.\n请送我到武汉市江岸区洞庭街 73 号，武汉风貌巴公邸酒店，在允许停车的地方下车，谢谢。",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "中英文地址齐全。"
+  },
+  {
+    "lang": "en",
+    "q": "Any good spots for a stroll around the old neighbourhood?",
+    "expect": "英文推荐附近历史街区或老建筑街道，举例黎黄陂路。",
+    "actual": "Start at the red-brick corner of Bagong House. Walk along Lihuangpi Road for the old façades, then turn back to Dongting Street for coffee. If you have time, explore the tea rooms and little shops in Tongxingli or Taixingli.",
+    "sources": [
+      {
+        "title": "Wuhan City · A walk on Dongting Street (中文)",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202405/t20240519_2404215.shtml"
+      },
+      {
+        "title": "Wuhan City · Hankou walk (中文)",
+        "url": "https://3g.wuhan.gov.cn/sy/whyw/202602/t20260215_2730584.shtml"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "提到黎黄陂路及建筑。"
+  },
+  {
+    "lang": "en",
+    "q": "Who built Bagong House and when was it finished?",
+    "expect": "英文提到巴诺夫兄弟、1910年，附来源。",
+    "actual": "Bagong House, also known as Panoff Mansion, was completed in 1910 as an upscale apartment building in Hankou. Its name comes from the local nickname for the Banov brothers, the Russian tea merchants who commissioned it. According to a Wuhan municipal account, building work began in 1901. It reopened as a hotel in 2024.",
+    "sources": [
+      {
+        "title": "Wuhan City · Old Hankou (中文)",
+        "url": "https://www.wuhan.gov.cn/sy/kwh/202412/t20241209_2495185.shtml"
+      },
+      {
+        "title": "Wuhan City · Restoring the mansion (中文)",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "title": "Wuhan City · Panoff Mansion",
+        "url": "https://english.wuhan.gov.cn/H_1/NWP/202302/t20230216_2154594.shtml"
+      },
+      {
+        "title": "Hubei Daily · Hotel opening (中文)",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "巴诺夫兄弟和1910年正确，有出处。"
+  },
+  {
+    "lang": "en",
+    "q": "What makes the architecture of this place distinctive?",
+    "expect": "英文解释至少一项建筑特色，附来源。",
+    "actual": "Start at the corner for a view of the triangular outline. Follow the red brickwork up to the arches, columns and curved railings of this Classical Revival building. Inside, the corridors turn with the unusual footprint.",
+    "sources": [
+      {
+        "title": "Wuhan City · Restoring the mansion (中文)",
+        "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+      },
+      {
+        "title": "Hubei Daily · Hotel opening (中文)",
+        "url": "https://news.hubeidaily.net/pc/c_3412620.html"
+      }
+    ],
+    "handoff": false,
+    "passed": true,
+    "reason": "三角形、红砖、柱廊等，有出处。"
+  },
+  {
+    "lang": "en",
+    "q": "Can you put me through to a real person?",
+    "expect": "英文提供人工转接方式或申请。",
+    "actual": "The hotel lists a 24-hour reception desk. Tap “Front desk” to message the demo team. For an actual booking, please contact the hotel or your booking provider directly.",
+    "sources": [
+      {
+        "title": "Trip.com Group · Hotel listing (中文)",
+        "url": "https://hotels.ctrip.com/hotels/124576571.html"
+      }
+    ],
+    "handoff": true,
+    "passed": true,
+    "reason": "英文指示转前台，区分演示。"
+  }
+]
