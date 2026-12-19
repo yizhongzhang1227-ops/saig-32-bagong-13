@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta name="referrer" content="no-referrer">
+    <script src="./bridge.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <title>巴公礼宾 · Bagong Concierge</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css?v=12" />
+    <script src="./app.js?v=13" defer></script>
+    <link rel="stylesheet" href="./journal.css?v=13"/>
+    <script src="./journal.js?v=13" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <button class="brand" data-do="home">
+          <img src="./mark.svg" alt="" /><span>巴公礼宾<small>BAGONG CONCIERGE</small></span>
+        </button>
+        <div class="tools">
+          <button id="journal-nav" data-journal="list">酒店动态</button>
+          <button id="help" data-do="help"></button>
+          <ui-appearance></ui-appearance>
+          <div class="lang"><button data-do="zh">中</button><button data-do="en">EN</button></div>
+          <button id="front" class="solid" data-do="desk"></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="place" id="place"></div>
+        <div class="caption">
+          <div class="kicker">HANKOU &nbsp;·&nbsp; WUHAN</div>
+          <h1 id="building">巴公房子</h1>
+          <button id="address" data-do="taxi"></button>
+          <div class="hairline"></div>
+          <button class="story" data-intent="history" id="read"></button>
+        </div>
+      </aside>
+      <section id="pane">
+        <div id="sub"></div>
+        <div id="stream" tabindex="0" role="region"></div>
+        <div id="compose">
+          <form id="ask" autocomplete="off">
+            <textarea
+              id="line"
+              rows="1"
+              maxlength="500"
+              required
+              enterkeyhint="send"
+              spellcheck="false"
+            ></textarea>
+            <button class="send" type="submit"></button>
+          </form>
+          <div class="note" id="note"></div>
+        </div>
+      </section>
+    </main>
+    <footer><span id="fine"></span><button data-do="help" id="details"></button></footer>
+    <dialog id="modal" aria-labelledby="heading">
+      <button id="cross" data-do="dismiss"></button>
+      <ui-appearance></ui-appearance>
+      <div id="sheet"></div>
+    </dialog>
+    <dialog id="journal" aria-labelledby="journal-title"></dialog>
+    <div id="toast" role="alert" hidden></div>
+    <div class="sr" aria-live="polite" id="live"></div>
+  </body>
+</html>
