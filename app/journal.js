@@ -21,7 +21,7 @@
   function zoom(step=0){
     slide=(slide+step+photos.length)%photos.length;
     const [key,z,e]=photos[slide];
-    viewer.innerHTML='<img src="./dinner-'+key+'.jpg" alt="'+t(z,e)+'"><div><button data-move="-1" aria-label="'+t('上一张','Previous')+'">‹</button><span>'+(slide+1)+' / 3　'+t(z,e)+'</span><button data-move="1" aria-label="'+t('下一张','Next')+'">›</button><button class="jn-exit" aria-label="'+t('关闭大图','Close photo')+'">'+ic('close')+'</button></div>';
+    viewer.innerHTML='<img src="./dinner-'+key+'.webp" alt="'+t(z,e)+'"><div><button data-move="-1" aria-label="'+t('上一张','Previous')+'">‹</button><span>'+(slide+1)+' / 3　'+t(z,e)+'</span><button data-move="1" aria-label="'+t('下一张','Next')+'">›</button><button class="jn-exit" aria-label="'+t('关闭大图','Close photo')+'">'+ic('close')+'</button></div>';
     if(!viewer.open)viewer.showModal();
   }
   viewer.onclick=e=>{
@@ -45,11 +45,11 @@
   function gallery(){
     const [key,z,e]=photos[slide];
     const label=t(z,e);
-    return '<div class="jn-gallery"><button class="jn-zoom" data-zoom="1"><img class="jn-photo" src="./dinner-'+key+'.jpg" alt="'+label+'"><span>'+t("查看大图","Full photo")+ic("out")+'</span></button>'+
-      '<div class="jn-thumbs">'+photos.map(([n,zh,en],i)=>'<button data-photo="'+i+'" aria-pressed="'+(i===slide)+'" aria-label="'+t(zh,en)+'"><img src="./dinner-'+n+'.jpg" alt=""></button>').join('')+
+    return '<div class="jn-gallery"><button class="jn-zoom" data-zoom="1"><img class="jn-photo" src="./dinner-'+key+'.webp" alt="'+label+'"><span>'+t("查看大图","Full photo")+ic("out")+'</span></button>'+
+      '<div class="jn-thumbs">'+photos.map(([n,zh,en],i)=>'<button data-photo="'+i+'" aria-pressed="'+(i===slide)+'" aria-label="'+t(zh,en)+'"><img src="./dinner-'+n+'.webp" alt=""></button>').join('')+
       '<span aria-live="polite">'+(slide+1)+' / 3　'+label+'</span></div></div>';
   }
-  const artwork = row=>row.id==='supper'?'dinner-bread.jpg':({dining:'bistro.png',breakfast:'morning.png',tea:'hankou.png'}[row.topic] || 'hankou.png');
+  const artwork = row=>row.id==='supper'?'dinner-bread.webp':({dining:'bistro.webp',breakfast:'morning.webp',tea:'hankou.webp'}[row.topic] || 'hankou.webp');
   const stamp = row=>esc(row.stamp.replaceAll('-','.'));
   const title = row=>esc(row[lang]);
   const content = row=>esc(t(row.bodyZh,row.bodyEn));

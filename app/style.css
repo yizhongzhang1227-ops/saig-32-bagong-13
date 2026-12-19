@@ -197,7 +197,7 @@ aside,
 }
 aside {
   position: relative;
-  background: #664a33 url(./hankou.png) center center/cover;
+  background: #664a33 url(./hankou.webp) center center/cover;
   color: #fffef4;
   isolation: isolate;
 }
