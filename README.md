@@ -1,5 +1,9 @@
 # 巴公礼宾 · Bagong Concierge 1.3
 
+**[第 32 题评审页 · 点击播放普通话有声演示](https://yizhongzhang1227-ops.github.io/saig-32-bagong-13/?v=1.3-review)**　｜　[直接打开 MP4](https://yizhongzhang1227-ops.github.io/saig-32-bagong-13/demo.mp4)　｜　[源码 ZIP](https://yizhongzhang1227-ops.github.io/saig-32-bagong-13/source.zip)　｜　[实测与限制](https://yizhongzhang1227-ops.github.io/saig-32-bagong-13/tests.html)
+
+[交付快照 52fa4d5](https://github.com/yizhongzhang1227-ops/saig-32-bagong-13/tree/52fa4d5838d20161b03d23c9a70b667f765bb68b) 与本机录制版本 24cf0b1 的 Git 文件树相同。当前默认分支只在快照基础上增加本段资料导航。完整交互需在本机启动，网页提供影片和下载材料。
+
 SAIG 2026 武汉线下赛 · 数命 SPU 社区 · T06 第 32 题「巴公房子中英文住客助手」。资料核对日期为 2026-12-19。独立产品演示，未获酒店官方背书。演示不处理真实订单。
 
 ## 1.3 酒店动态
