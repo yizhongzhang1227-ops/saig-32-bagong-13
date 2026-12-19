@@ -2,20 +2,949 @@
 <html lang="zh-CN">
   <head>
     <meta name="referrer" content="no-referrer">
-    <script src="./bridge.js"></script>
+    <script>
+// Only these application calls are local. Static files are loaded by the browser.
+(() => {
+  if (window.parent===window || !window.parent.invokeLocal) {location.replace('./');return}
+  const load=window.fetch.bind(window);
+  const staff=location.pathname.endsWith('/desk.html');
+  window.fetch=async function(path,options={}){
+    if(typeof path!=='string'||!path.startsWith('/api/'))return load(path,options);
+    if(options.signal?.aborted)throw new DOMException('Aborted','AbortError');
+    const payload={url:path,body:options.body?JSON.parse(options.body):null,staff,token:new Headers(options.headers).get('X-Guest')||''};
+    const {status,body}=await window.parent.invokeLocal(payload);
+    return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    window.parent.document.getElementById('loading').hidden=true;
+    document.getElementById('returnGuest')?.addEventListener('click',e=>{e.preventDefault();window.parent.showDesk(false)});
+  });
+})();
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="./?room="]');
+  if(link && window.parent!==window){e.preventDefault();window.parent.location.search=new URL(link.href).search}
+});
+
+</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>前台工作台 · 巴公礼宾</title>
-    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./desk.css?v=12" />
-    <script src="./desk.js?v=12" defer></script>
-    <link rel="stylesheet" href="./editor.css?v=13" />
-    <script src="./editor.js?v=13" defer></script>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1NiI+CiA8cGF0aCBkPSJNMSA1NFYyNWEyNCAyNCAwIDEgMSA0OCAwdjI5WiIgZmlsbD0iIzEyM2YzNiIvPgogPGcgc3Ryb2tlPSIjZWRkNDlkIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik01IDUwVjI1YTIwIDIwIDAgMSAxIDQwIDB2MjVaIiBzdHJva2Utd2lkdGg9Ii44Ii8+CiA8cGF0aCBkPSJNMTAgNDFoMzBNMTIgMzhoMjZNMTMgMzhhMTIgMTIgMCAxIDEgMjQgME0yMiAyM2g2TTI1IDIzdjNNMTcgMzRxMS0zIDQtNCIvPgogPHBhdGggZD0ibTI1IDExIDEuMyAzLjZMMzAgMTZsLTMuNyAxLjNMMjUgMjFsLTEuMy0zLjdMMjAgMTZsMy43LTEuNFoiIGZpbGw9IiNlZGQ0OWQiIHN0cm9rZS13aWR0aD0iLjUiLz48L2c+PC9zdmc+Cg==" type="image/svg+xml" />
+    <style>
+:root {
+  --paper: #f6f4ed;
+  --panel: #fffef9;
+  --ink: #123f36;
+  --dim: #5f6c64;
+  --line: #e5e3d8;
+  --copper: #91632f;
+  --serif: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  --gutter: clamp(18px, 5vw, 96px);
+  font:
+    15px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+button,
+textarea,
+a {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #b48955;
+  outline-offset: 2px;
+}
+button:not(:disabled),
+a {
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[hidden] {
+  display: none !important;
+}
+.top,
+.brand,
+.utility,
+.utility a,
+.heading,
+.filters,
+.notice,
+.detail-head,
+.topic-line,
+.shortcuts,
+#quick,
+.write-bottom,
+footer,
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+}
+.top,
+footer,
+.heading,
+.detail-head,
+.write-bottom {
+  justify-content: space-between;
+}
+.top {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 17px max(var(--gutter), calc((100% - 1440px) / 2));
+  gap: 12px;
+}
+.brand {
+  gap: 12px;
+  white-space: nowrap;
+}
+.brand span,
+h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+}
+.brand h1 {
+  padding-left: 19px;
+  margin-left: 7px;
+  border-left: 1px solid #d2c9b7;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.utility {
+  gap: 24px;
+  font-size: 13px;
+}
+.utility a {
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid #d0d7cc;
+  border-radius: 6px;
+}
+.utility a:hover,
+.secondary:hover,
+#quick button:hover {
+  background: #ecf1eb;
+}
+.utility svg {
+  width: 15px;
+}
+#connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+}
+#connection:before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #b99368;
+  border-radius: 50%;
+}
+#connection.online:before {
+  background: #358268;
+  box-shadow: 0 0 0 4px #e4f1e7;
+}
+#connection.offline {
+  color: var(--ui-warn, #97422e);
+}
+#connection.offline:before {
+  background: var(--ui-warn, #a44536);
+}
+main,
+footer {
+  width: min(1440px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(298px, 29%) minmax(0, 1fr);
+  gap: 22px;
+  height: calc(100vh - 166px);
+  height: calc(100dvh - 166px);
+  min-height: 540px;
+  margin-top: 28px;
+  flex-grow: 1;
+}
+aside,
+.pane {
+  background: var(--panel);
+  border: 1px solid #deded3;
+  border-radius: 15px;
+  box-shadow: 0 4px 17px #4d463107;
+  overflow: hidden;
+  min-height: 0;
+}
+aside,
+#ticket {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.aside-head,
+.detail-head {
+  padding: 24px 26px 18px;
+}
+.eyebrow {
+  font:
+    600 10.5px/1.4 Georgia,
+    serif;
+  letter-spacing: 0.17em;
+  color: var(--copper);
+  margin-bottom: 6px;
+}
+.heading {
+  gap: 10px;
+}
+small,
+.muted,
+.notice,
+footer,
+.shortcuts,
+#read-only {
+  font-size: 12px;
+  color: var(--dim);
+}
+.filters {
+  padding: 4px;
+  border-radius: 9px;
+  background: #f1efe7;
+  margin-top: 16px;
+  gap: 4px;
+}
+.filters button {
+  width: 50%;
+  padding: 6px 4px;
+  border-radius: 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.filters span {
+  margin-left: 3px;
+}
+.filters [aria-pressed='true'] {
+  background: var(--panel);
+  box-shadow: 0 1px 4px #3d37271f;
+  color: var(--ink);
+  font-weight: 600;
+}
+#queue,
+#history {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#queue {
+  padding: 0 14px;
+}
+.request {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+}
+.request + .request {
+  margin-top: 5px;
+}
+.request:hover {
+  background: #f5f4ed;
+}
+.request[aria-current='true'] {
+  background: #edf3ed;
+  border-color: #c3d6c8;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.row b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.row:last-child {
+  font-size: 11.5px;
+  color: var(--dim);
+  margin-top: 10px;
+  letter-spacing: 0.05em;
+}
+.preview {
+  margin-top: 8px;
+  color: var(--ui-text, #4e5c53);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.pill {
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  color: #626a62;
+  background: #eceee9;
+  border-radius: 15px;
+  white-space: nowrap;
+}
+.pill.waiting {
+  background: #f9ecd1;
+  color: #825418;
+}
+.pill.active {
+  background: #d7e9de;
+  color: #215b47;
+}
+#queue-empty {
+  padding: 40px 4px;
+  text-align: center;
+}
+.notice {
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+.notice svg {
+  width: 15px;
+}
+#empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px;
+  text-align: center;
+}
+#empty svg {
+  width: 85px;
+  height: 75px;
+  color: #ac824e;
+  stroke-width: 2;
+  margin-bottom: 18px;
+}
+#empty p {
+  color: var(--dim);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.detail-head {
+  padding-inline: 30px;
+  gap: 10px;
+}
+#number {
+  font-family: inherit;
+  border-left: 1px solid #cbb99c;
+  letter-spacing: 0.09em;
+  margin-left: 6px;
+  padding-left: 10px;
+}
+.primary,
+.secondary {
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 14px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.primary {
+  background: var(--ink);
+  color: #fffdf5;
+}
+.primary:enabled:hover {
+  background: #235c4e;
+}
+.secondary {
+  border: 1px solid #cfdbd1;
+}
+.topic-line {
+  gap: 10px;
+  padding: 12px 30px;
+  background: #f3f1e7;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  color: #645637;
+}
+.topic-line svg {
+  color: var(--copper);
+}
+#history {
+  padding: 15px 30px;
+  flex: 1;
+  background: #fdfcf7;
+}
+.event {
+  font-size: 12px;
+  color: var(--dim);
+  text-align: center;
+}
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 13px 0;
+}
+.message:last-child {
+  margin-bottom: 0;
+}
+.staff {
+  align-items: flex-end;
+}
+.bubble {
+  border-radius: 3px 14px 14px 14px;
+  padding: 10px 16px;
+  background: #efeee7;
+  max-width: 80%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #283b32;
+  line-height: 1.65;
+}
+.staff .bubble {
+  background: #164b40;
+  color: #fffef8;
+  border-radius: 14px 3px 14px 14px;
+}
+#composer {
+  padding: 16px 26px 22px;
+  border-top: 1px solid var(--line);
+}
+.shortcuts {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#quick {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#quick button {
+  font-size: 12px;
+  color: var(--ink);
+  padding: 4px 11px;
+  border-radius: 16px;
+  border: 1px solid #d6ded3;
+}
+.write {
+  border: 1px solid #d4d8ce;
+  border-radius: 10px;
+  padding: 13px 14px 10px;
+  background: #fff;
+}
+.write:focus-within {
+  border-color: #498070;
+  box-shadow: 0 0 0 2px #e2ebe5;
+}
+textarea {
+  background: transparent;
+  resize: none;
+  width: 100%;
+  display: block;
+  border: 0;
+  outline: 0 !important;
+  padding: 0;
+}
+textarea::placeholder {
+  color: #737970;
+  font-size: 14px;
+}
+.write-bottom {
+  margin-top: 8px;
+}
+.keys {
+  margin-left: 14px;
+}
+#send {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+#send svg {
+  width: 16px;
+}
+#read-only,
+#error {
+  border-top: 1px solid var(--line);
+  padding: 20px 25px;
+  text-align: center;
+  font-size: 14px;
+}
+#error {
+  background: #fff3e8;
+  color: #8b3e29;
+  font-size: 13px;
+  padding-block: 8px;
+}
+footer {
+  padding: 17px 3px 20px;
+  gap: 5px;
+}
+@media (max-width: 940px) {
+  :root {
+    --gutter: 18px;
+  }
+  main {
+    gap: 14px;
+    grid-template-columns: 266px minmax(0, 1fr);
+  }
+  .keys,
+  .shortcuts > span {
+    display: none;
+  }
+  .aside-head,
+  .detail-head,
+  #composer,
+  #history,
+  .topic-line {
+    padding-inline: 18px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --gutter: 12px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .brand {
+    gap: 7px;
+  }
+  .brand span,
+  h2 {
+    font-size: 19px;
+  }
+  .brand h1 {
+    margin: 0;
+    padding-left: 9px;
+    font-size: 12px;
+  }
+  .top {
+    padding-block: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .utility {
+    font-size: 11px;
+    gap: 10px;
+  }
+  .utility a {
+    padding: 4px 8px;
+  }
+  .utility svg {
+    display: none;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+    height: auto;
+    min-height: 0;
+    gap: 12px;
+  }
+  aside {
+    height: auto;
+    flex-shrink: 0;
+  }
+  .aside-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 13px;
+  }
+  .aside-head .eyebrow,
+  #count,
+  .notice {
+    display: none;
+  }
+  .filters {
+    margin: 0;
+    padding: 3px;
+  }
+  .filters button {
+    font-size: 12px;
+    min-width: 75px;
+    padding: 5px 2px;
+  }
+  #queue {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 10px;
+    gap: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .request {
+    min-width: 194px;
+    padding: 9px 12px;
+    margin: 0 0 10px !important;
+    scroll-snap-align: center;
+  }
+  .row b {
+    font-size: 13px;
+  }
+  .preview,
+  .row:last-child {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+  #queue-empty {
+    padding: 4px 0 13px;
+  }
+  .pane {
+    flex: 1 0 auto;
+    min-height: 380px;
+  }
+  #empty {
+    min-height: 380px;
+  }
+  #ticket {
+    height: max(470px, calc(100dvh - 300px));
+  }
+  .detail-head {
+    padding: 15px;
+  }
+  .primary,
+  .secondary {
+    font-size: 13px;
+    padding: 8px 13px;
+  }
+  .topic-line {
+    padding: 9px 15px;
+  }
+  #history {
+    padding: 13px 15px;
+  }
+  #composer {
+    padding: 11px;
+  }
+  .bubble {
+    max-width: 90%;
+    font-size: 14px;
+  }
+  .shortcuts {
+    margin-bottom: 9px;
+  }
+  textarea {
+    font-size: 16px;
+  }
+  .write {
+    padding: 10px;
+  }
+  footer {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  .brand h1 {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 9px;
+  }
+  #quick button {
+    padding: 4px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled), a { transition: none; }
+}
+
+/* Appearance controls are screen-only. Keep the original palette for print. */
+ui-appearance {
+  display:inline-flex; position:relative; flex:none; align-items:center; gap:6px;
+  height:34px; padding:0 10px; border:1px solid color-mix(in srgb, currentColor 23%, transparent);
+  border-radius:18px; font:550 13px/1.2 system-ui,sans-serif; white-space:nowrap;
+  letter-spacing:0; color:inherit; cursor:pointer; vertical-align:middle;
+}
+ui-appearance::before {
+  content:""; box-sizing:border-box; width:14px; height:14px; border:1.5px solid;
+  border-radius:50%; background:linear-gradient(90deg,currentColor 50%,transparent 50%);
+}
+ui-appearance:hover { background:color-mix(in srgb,currentColor 8%,transparent) }
+ui-appearance:focus-within { outline:2px solid currentColor; outline-offset:2px }
+html body ui-appearance > select {
+  position:absolute!important; inset:0!important; margin:0!important; opacity:0!important;
+  width:100%!important; min-width:0!important; height:100%!important; min-height:0!important;
+  display:block!important; cursor:pointer; padding:0!important; font-size:16px; z-index:1;
+}
+@media(max-width:540px) {
+  ui-appearance {font-size:12px; height:32px; padding:0 7px; gap:4px}
+  ui-appearance::before {width:12px; height:12px}
+}
+@media(max-width:375px) {ui-appearance::before {display:none}}
+@media print {ui-appearance {display:none!important}}
+
+@media screen {
+  :root[data-ui=light] {
+    color-scheme:light; --ui-page:#f5f6f8; --ui-card:#fff; --ui-soft:#edf0f3;
+    --ui-text:#17191c; --ui-muted:#505a65; --ui-line:#d1d7dd; --ui-hit:#e0e6ed;
+    --ui-accent:#2059a4; --ui-good:#116547; --ui-warn:#983917; --ui-action:#20242b;
+    --ui-okbg:#e5f5ed; --ui-warnbg:#ffefe3; --ui-on:#fff;
+  }
+  :root[data-ui=dark] {
+    color-scheme:dark; --ui-page:#101113; --ui-card:#1b1d21; --ui-soft:#25282e;
+    --ui-text:#f3f5f7; --ui-muted:#b8c0ca; --ui-line:#414750; --ui-hit:#343c48;
+    --ui-accent:#aacaFF; --ui-good:#81dfb4; --ui-warn:#ffb68f; --ui-action:#f0f2f6;
+    --ui-okbg:#16382e; --ui-warnbg:#462d20; --ui-on:#16181a;
+  }
+  :root[data-ui], :root[data-ui] body {background:var(--ui-page);color:var(--ui-text)}
+  :root[data-ui] dialog {background:var(--ui-card);color:var(--ui-text);border-color:var(--ui-line)}
+  :root[data-ui] :is(input:not([type=range],[type=color],[type=radio],[type=checkbox]),textarea,select) {
+    color:var(--ui-text);background-color:var(--ui-card);border-color:var(--ui-line)
+  }
+  :root[data-ui] :is(input,textarea)::placeholder {color:var(--ui-muted);opacity:1}
+  :root[data-ui] ui-appearance {color:var(--ui-text)}
+  :root[data-ui] :focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+  :root[data-ui] ui-appearance:focus-within {outline-color:var(--ui-accent)}
+
+  :root[data-ui], :root[data-ui] body {
+    --panel:var(--ui-card);
+    --paper:var(--ui-page);
+    --ink:var(--ui-text);
+    --dim:var(--ui-muted);
+    --copper:var(--ui-warn);
+    --line:var(--ui-line);
+  }
+  :root[data-ui] :is(
+    .top, aside, .pane, .filters [aria-pressed=true],
+    .write, #history
+  ) {background:var(--ui-card)}
+  :root[data-ui] :is(.filters, .pill, .topic-line, .bubble),
+  :root[data-ui] :is(.request:hover, .utility a:hover, .secondary:hover, #quick button:hover) {
+    background:var(--ui-soft)
+  }
+  :root[data-ui] :is(
+    .request[aria-current=true]
+  ) {background:var(--ui-hit)}
+  :root[data-ui] :is(
+    .request, .secondary, .bubble, .topic-line,
+    .pill, .utility a, :where(#quick) button
+  ) {color:var(--ui-text)}
+  :root[data-ui] :is(
+    .bubble small, .secondary small, .row small
+  ) {color:var(--ui-muted)}
+  :root[data-ui] :is(
+    .primary, .staff .bubble
+  ) {background:var(--ui-action);color:var(--ui-on)}
+  :root[data-ui] :is(
+    .pill.active
+  ) {background:var(--ui-okbg);color:var(--ui-good)}
+  :root[data-ui] :is(
+    .pill.waiting, #error
+  ) {background:var(--ui-warnbg);color:var(--ui-warn)}
+
+  :root[data-ui] .staff .bubble small {color:inherit}
+  :root[data-ui] .write:focus-within {border-color:var(--ui-accent);box-shadow:none}
+  :root[data-ui] #connection.online::before {background:var(--ui-good);box-shadow:0 0 0 4px var(--ui-okbg)}
+  @media(max-width:620px){.top .utility{gap:6px}.top .brand{gap:6px}.top .brand img,.top .brand span{display:none}.top .brand h1{display:block;padding:0;border:0;font-size:15px}}
+  @media(max-width:415px){.top{flex-wrap:wrap;gap:6px}.top .utility{flex-wrap:wrap}}
+}
+
+</style>
+    
+    <style>
+/* Reception's local bulletin board. All colours inherit the front desk theme. */
+#open-news {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--ui-soft, #f6f2e7);
+  padding: 7px 13px;
+  border-radius: 8px;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+}
+#open-news:hover { background: var(--ui-hit, #ebe7d7); }
+.top .utility { flex-wrap: wrap; }
+#news-editor {
+  background: var(--panel);
+  color: var(--ink);
+  width: min(780px, calc(100% - 28px));
+  max-width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 32px);
+  box-shadow: 0 14px 90px #0e24192b;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#news-editor::backdrop { background: #071d19a3; backdrop-filter: blur(4px); }
+#news-editor h2 { font: 700 25px/1.5 var(--serif); }
+#news-editor h3 { margin: 6px 0 3px; font-size: 17px; line-height: 1.45; }
+#news-editor button {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  cursor: pointer;
+  white-space: nowrap;
+}
+#news-editor button:hover { background: var(--ui-hit, #edece3); }
+#news-editor button:disabled { cursor: wait; }
+#news-editor button.ne-main {
+  background: var(--ui-action, #123f36);
+  color: var(--ui-on, #fff);
+  border-color: transparent;
+}
+#news-editor button.ne-main:hover { opacity: .87; }
+#news-editor #news-close {
+  color: var(--dim);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+  width: 38px;
+  padding: 0;
+  border-radius: 50%;
+}
+#news-editor .ne-bar,
+#news-editor .ne-actions,
+#news-editor .ne-meta,
+#news-editor .ne-item,
+#news-editor .ne-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#news-editor .ne-meta,
+#news-editor .ne-actions { justify-content: flex-start; gap: 8px; }
+#news-editor .ne-eyebrow { color: var(--copper); font: 600 12px/1.7 Georgia,serif; letter-spacing: .15em; }
+#news-editor .ne-note,
+#news-editor .ne-copy p,
+#news-count,
+#news-feedback { font-size: 13px; line-height: 1.6; color: var(--dim); }
+#news-editor .ne-note { margin: 8px 0 16px; }
+#news-feedback:not(:empty) {
+  padding: 10px 13px;
+  margin: 0 0 18px;
+  border-radius: 9px;
+  color: var(--ui-good, #165441);
+  background: var(--ui-okbg, #e6f2eb);
+}
+#news-feedback.ne-bad:not(:empty) { color: var(--ui-warn, #8a381a); background: var(--ui-warnbg, #fbedde); }
+#news-list { margin-top: 13px; }
+#news-editor .ne-item { padding: 17px 0; border-top: 1px solid var(--line); }
+#news-editor .ne-item:last-child { padding-bottom: 0; }
+#news-editor .ne-copy { flex: 1 1 270px; min-width: 0; }
+#news-editor .ne-meta { color: var(--dim); font-size: 12px; }
+#news-editor .ne-live,
+#news-editor .ne-off { padding: 2px 9px; border-radius: 15px; }
+#news-editor .ne-live { color: var(--ui-good, #165441); background: var(--ui-okbg, #e6f2eb); }
+#news-editor .ne-off { background: var(--ui-soft, #f0eee6); }
+#news-editor .ne-bottom { padding-top: 16px; border-top: 1px solid var(--line); }
+#news-editor .ne-pair { display: grid; gap: 18px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+#news-editor label { display: block; margin-bottom: 14px; font-size: 14px; font-weight: 550; }
+#news-editor :is(input,select,textarea) {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--ui-line, #c2cbbf);
+  border-radius: 9px;
+  margin-top: 5px;
+  padding: 10px 11px;
+  min-height: 43px;
+  height: auto;
+  max-height: none;
+  font: 400 15px/1.5 system-ui,sans-serif;
+}
+#news-editor textarea { resize: vertical; min-height: 120px; }
+#news-editor :is(input,textarea,select):focus { border-color: var(--ui-accent, #37695e); outline: 2px solid var(--ui-accent, #37695e); outline-offset: 1px; }
+#news-editor :is(input,textarea)::placeholder { color: var(--dim); }
+#news-editor .ne-card {
+  padding: 16px 19px;
+  background: var(--paper);
+  border-radius: 13px;
+  margin: 12px 0 15px;
+}
+#news-editor .ne-card h3 { font: 700 22px/1.45 var(--serif); margin: 0 0 8px; }
+#news-editor .ne-card p { white-space: pre-wrap; }
+@media(max-width: 880px) {
+  .top .utility { gap: 9px; }
+  .top { flex-wrap: wrap; }
+}
+@media(max-width: 720px) {
+  #open-news { padding: 5px 8px; }
+  .top .utility { justify-content: flex-start; }
+}
+@media(max-width: 570px) {
+  #news-editor .ne-pair { grid-template-columns: minmax(0,1fr); gap: 0; }
+  #news-editor :is(input,select,textarea) { font-size: 16px; }
+  #news-editor textarea { min-height: 102px; height: 110px; }
+  #news-editor .ne-bottom { gap: 10px; }
+  #news-editor .ne-item .ne-actions { width: 100%; justify-content: flex-end; }
+  #news-editor button { font-size: 13px; padding-inline: 10px; }
+  #news-editor .ne-bottom .ne-actions { flex: 1 1 100%; }
+  #news-editor .ne-bottom button { flex-grow: 1; }
+}
+
+</style>
+    
   </head>
   <body>
     <header class="top">
       <div class="brand">
-        <img src="./mark.svg" alt="" width="44" height="44" />
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1NiI+CiA8cGF0aCBkPSJNMSA1NFYyNWEyNCAyNCAwIDEgMSA0OCAwdjI5WiIgZmlsbD0iIzEyM2YzNiIvPgogPGcgc3Ryb2tlPSIjZWRkNDlkIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KIDxwYXRoIGQ9Ik01IDUwVjI1YTIwIDIwIDAgMSAxIDQwIDB2MjVaIiBzdHJva2Utd2lkdGg9Ii44Ii8+CiA8cGF0aCBkPSJNMTAgNDFoMzBNMTIgMzhoMjZNMTMgMzhhMTIgMTIgMCAxIDEgMjQgME0yMiAyM2g2TTI1IDIzdjNNMTcgMzRxMS0zIDQtNCIvPgogPHBhdGggZD0ibTI1IDExIDEuMyAzLjZMMzAgMTZsLTMuNyAxLjNMMjUgMjFsLTEuMy0zLjdMMjAgMTZsMy43LTEuNFoiIGZpbGw9IiNlZGQ0OWQiIHN0cm9rZS13aWR0aD0iLjUiLz48L2c+PC9zdmc+Cg==" alt="" width="44" height="44" />
         <span>巴公礼宾</span>
         <h1>前台工作台</h1>
       </div>
@@ -125,5 +1054,550 @@
       </section>
     </main>
     <footer><span>巴公房子 · 中英文住客助手</span><span>本机演示，未接入酒店前台系统</span></footer>
-  </body>
+  <script>
+'use strict';
+/* A native select keeps keyboard, screen reader and mobile picker behavior. */
+;(() => {
+  const root = document.documentElement;
+  const key = 'saig.bagong.desk.appearance.v1';
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  const modes = ['system', 'light', 'dark', 'native'];
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const initial = meta?.content;
+  let choice = 'native';
+  function read() {
+    try { return localStorage.getItem(key); } catch { return choice; }
+  }
+  function apply(value) {
+    choice = modes.includes(value) ? value : 'native';
+    const effective = choice === 'system' ? (scheme.matches ? 'dark' : 'light') : choice;
+    if (effective === 'native') root.removeAttribute('data-ui');
+    else root.dataset.ui = effective;
+    if (meta) meta.content = effective === 'native' ? initial : effective === 'dark' ? '#121416' : '#ffffff';
+    document.querySelectorAll('ui-appearance select').forEach(el => {
+      el.value = choice;
+      el.title = el.getAttribute('aria-label') + ' · ' + el.selectedOptions[0].text;
+    });
+  }
+  function populate(host) {
+    const en = root.lang.startsWith('en');
+    const label = en ? 'Appearance' : '外观';
+    const titles = en ? ['System', 'Light', 'Dark', 'Original'] :
+      ['跟随系统', '浅色（白）', '深色（黑）', '原生风格'];
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', label);
+    modes.forEach((value, i) => select.add(new Option(titles[i], value)));
+    select.value = choice;
+    select.title = label + ' · ' + select.selectedOptions[0].text;
+    select.addEventListener('change', () => {
+      apply(select.value);
+      try { localStorage.setItem(key, choice); } catch { /* tab-only */ }
+    });
+    host.replaceChildren(en ? 'Theme' : label, select);
+  }
+  apply(read());
+  customElements.define('ui-appearance', class extends HTMLElement {
+    connectedCallback() { populate(this); }
+  });
+  new MutationObserver(() => document.querySelectorAll('ui-appearance').forEach(populate))
+    .observe(root, {attributes: true, attributeFilter: ['lang']});
+  const sync = () => { if (choice === 'system') apply(choice); };
+  if (scheme.addEventListener) scheme.addEventListener('change', sync);
+  else scheme.addListener(sync);
+  addEventListener('storage', e => { if (e.key === key || e.key === null) apply(read()); });
+  addEventListener('pageshow', e => { if (e.persisted) apply(read()); });
+})();
+
+const $ = (selector) => document.querySelector(selector);
+const labels = { waiting: '待接单', active: '服务中', closed: '已结单', cancelled: '已撤回' };
+const common = [
+  ['问候', '您好，我是前台工作人员。请问有什么可以帮您？', 'Hello, this is the front desk. How can I help?'],
+  [
+    '稍候',
+    '请稍等，我先为您核实，稍后在这里回复。',
+    'Let me check that for you. I’ll get back to you here shortly.',
+  ],
+  ['确认需求', '还有什么需要我帮忙的吗？', 'Is there anything else I can help with?'],
+  [
+    '致意',
+    '谢谢您的耐心，祝您在武汉度过愉快的一天。',
+    'Thank you for your patience. Enjoy the rest of your day in Wuhan.',
+  ],
+];
+const errors = {
+  private_data: '请删去证件号码、联系方式或其他敏感信息后再发送。',
+  invalid_text: '请检查内容，消息最多 500 字。',
+  message_limit: '消息已达上限，请结束本次服务。如有需要，住客可重新转入。',
+  not_open: '这张工单已结束。',
+  not_found: '找不到这张工单，请刷新队列。',
+};
+const drafts = new Map();
+let all = [],
+  topics = new Map(),
+  selected = '',
+  tab = 'open';
+let busy = false,
+  polling = false,
+  epoch = 0,
+  queueKey = '',
+  detailKey = '';
+let connected = false;
+const open = (t) => t.status === 'waiting' || t.status === 'active';
+const person = (t) => (t.lang === 'en' ? '英文住客' : '中文住客');
+const topic = (t) =>
+  t.topic === 'service' ? '客房服务 · 请核实具体需求' : topics.get(t.topic)?.zh || '综合咨询';
+const stamp = (time) =>
+  new Date(time * 1000).toLocaleTimeString('zh-CN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+function el(type, cls, content) {
+  const node = document.createElement(type);
+  node.className = cls;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function choice() {
+  return all.find((t) => t.id === selected);
+}
+function warn(message = '') {
+  $('#error').textContent = message;
+  $('#error').hidden = !message;
+}
+function controls() {
+  const t = choice(),
+    value = $('#reply').value;
+  $('#length').textContent = value.length + ' / 500';
+  $('#send').disabled = !connected || busy || !value.trim() || t?.status !== 'active';
+  $('#accept').disabled = $('#close').disabled = !connected || busy;
+  $('#reply').readOnly = busy;
+}
+function connection(ok) {
+  connected = ok;
+  const node = $('#connection');
+  node.className = ok ? 'online' : 'offline';
+  node.textContent = ok ? '已连接' : '重连中';
+  controls();
+}
+function row(t) {
+  const node = el('button', 'request');
+  node.type = 'button';
+  node.dataset.id = t.id;
+  node.setAttribute('aria-current', String(t.id === selected));
+  const top = el('span', 'row');
+  top.append(el('b', '', person(t)), el('span', 'pill ' + t.status, labels[t.status]));
+  const tail = el('span', 'row');
+  tail.append(el('span', '', '#' + t.id), el('span', '', stamp(t.updated)));
+  const last = t.messages[t.messages.length - 1];
+  const text = last ? (last.role === 'staff' ? '前台 · ' : '') + last.text : topic(t);
+  node.append(top, el('span', 'preview', text), tail);
+  node.onclick = () => {
+    if (busy) return;
+    selected = t.id;
+    render();
+    $('#queue [aria-current=true]')?.focus({ preventScroll: true });
+  };
+  return node;
+}
+function renderQueue() {
+  const opened = all.filter(open);
+  const pending = opened.filter((t) => t.status === 'waiting').length;
+  const shown = tab === 'open' ? opened : all.filter((t) => !open(t));
+  if (!shown.some((t) => t.id === selected)) selected = shown[0]?.id || '';
+  const key = JSON.stringify([tab, selected, all.map((t) => [t.id, t.status, t.updated, t.messages.length])]);
+  if (queueKey === key) return;
+  queueKey = key;
+  $('#count').textContent = pending ? pending + ' 单待接' : '暂无待接';
+  $('#ongoing').textContent = opened.length;
+  $('#done').textContent = all.length - opened.length;
+  document.querySelectorAll('[data-tab]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.tab === tab));
+  });
+  const list = $('#queue');
+  const oldFocus = list.contains(document.activeElement) ? document.activeElement.dataset.id : '';
+  list.replaceChildren(...shown.map(row));
+  if (oldFocus)
+    Array.from(list.children)
+      .find((b) => b.dataset.id === oldFocus)
+      ?.focus({ preventScroll: true });
+  $('#queue-empty').hidden = !!shown.length;
+  $('#queue-empty').textContent = tab === 'open' ? '暂无请求' : '暂无结束的工单';
+}
+function renderDetail() {
+  const t = choice();
+  $('#empty').hidden = !!t;
+  $('#ticket').hidden = !t;
+  if (!t) {
+    $('#empty-title').textContent = tab === 'open' ? '等待住客转入' : '暂无服务记录';
+    $('#empty-note').textContent =
+      tab === 'open' ? '住客发起转接后，服务请求将出现在这里。' : '结束或撤回的工单在此短暂保留。';
+    $('#reply').value = '';
+    $('#messages').replaceChildren();
+    detailKey = '';
+    $('#ticket').dataset.id = '';
+    return;
+  }
+  const key = JSON.stringify(t);
+  if (key === detailKey) return;
+  detailKey = key;
+  const changed = $('#ticket').dataset.id !== t.id;
+  $('#ticket').dataset.id = t.id;
+  if (changed || !open(t)) warn();
+  $('#number').textContent = '#' + t.id;
+  $('#person').textContent = person(t);
+  $('#state').textContent = labels[t.status];
+  $('#state').className = 'pill ' + t.status;
+  $('#topic').textContent = '咨询主题 · ' + topic(t);
+  $('#transfer').textContent = stamp(t.created) + '  住客转入，未附带此前的问答内容';
+  $('#accept').hidden = t.status !== 'waiting';
+  $('#close').hidden = t.status !== 'active';
+  $('#composer').hidden = t.status !== 'active';
+  $('#read-only').hidden = t.status === 'active';
+  $('#read-only').textContent = t.status === 'waiting' ? '接单后即可回复住客' : '本次服务已结束';
+  $('#finish').hidden = open(t);
+  $('#finish').textContent =
+    stamp(t.updated) + (t.status === 'cancelled' ? '  住客撤回请求，消息已清空' : '  前台结束服务');
+  const scroller = $('#history');
+  const atEnd = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 60;
+  $('#messages').replaceChildren(
+    ...t.messages.map((m) => {
+      const node = el('div', 'message ' + m.role);
+      node.append(
+        el('small', '', (m.role === 'guest' ? '住客' : '前台') + '  ·  ' + stamp(m.at)),
+        el('div', 'bubble', m.text),
+      );
+      return node;
+    }),
+  );
+  if (changed || atEnd) scroller.scrollTop = scroller.scrollHeight;
+  if (changed || !open(t) || !$('#quick').childElementCount) {
+    $('#reply').value = drafts.get(t.id) || '';
+    $('#quick').replaceChildren(
+      ...common.map((entry) => {
+        const btn = el('button', '', entry[0]);
+        btn.type = 'button';
+        btn.title = entry[t.lang === 'en' ? 2 : 1];
+        btn.onclick = () => {
+          if (busy) return;
+          const field = $('#reply');
+          if (field.value.length + btn.title.length > 500) return warn(errors.invalid_text);
+          field.setRangeText(btn.title, field.selectionStart, field.selectionEnd, 'end');
+          field.dispatchEvent(new Event('input'));
+          field.focus();
+        };
+        return btn;
+      }),
+    );
+  }
+}
+function render() {
+  for (const id of drafts.keys()) {
+    if (!all.some((t) => t.id === id && open(t))) drafts.delete(id);
+  }
+  renderQueue();
+  renderDetail();
+  controls();
+}
+async function request(options) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const result = await fetch('/api/staff', { cache: 'no-store', signal: controller.signal, ...options });
+    const data = await result.json();
+    if (!result.ok) throw new Error(data.error || 'request_failed');
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function poll() {
+  if (polling || busy) return;
+  polling = true;
+  const start = epoch;
+  try {
+    const data = await request();
+    if (start !== epoch) return;
+    all = data.tickets;
+    topics = new Map(data.topics.map((item) => [item.id, item]));
+    if (!connected) connection(true);
+    render();
+  } catch {
+    if (start === epoch) connection(false);
+  } finally {
+    polling = false;
+  }
+}
+function privateText(raw) {
+  const text = raw.normalize('NFKC');
+  return (
+    /@|\d(?:[\s()./\-–—·_]*\d){5}|[〇零一二三四五六七八九幺两\d]{7,}|[PIV]<[A-Z]{3}/i.test(text) ||
+    /(?:^|[^a-z0-9])(?=[a-z0-9]{7,18}(?![a-z0-9]))(?=(?:[a-z]*\d){3})[a-z0-9]+/i.test(text) ||
+    /(?:passport|id\s*(?:number|no\.?)|证件号?|护照号?|身份证号?)[\s:#是为]*(?=[a-z\d]*\d)[a-z\d]{4,}/i.test(
+      text,
+    ) ||
+    /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(text)
+  );
+}
+async function action(kind) {
+  if (busy || !connected || !choice()) return;
+  const text = kind === 'reply' ? $('#reply').value.trim() : '';
+  if (kind === 'reply' && !text) return;
+  if (privateText(text)) return warn(errors.private_data);
+  const id = selected;
+  busy = true;
+  epoch++;
+  warn();
+  controls();
+  try {
+    const { ticket } = await request({
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, action: kind, text }),
+    });
+    all = all.map((item) => (item.id === id ? ticket : item));
+    if (kind === 'reply' || kind === 'close') {
+      drafts.delete(id);
+      $('#reply').value = '';
+    }
+    if (kind === 'close') tab = 'done';
+    render();
+    if (kind !== 'close') {
+      $('#reply').focus({ preventScroll: true });
+      $('#history').scrollTop = $('#history').scrollHeight;
+    }
+  } catch (err) {
+    warn(errors[err.message] || '操作结果未确认，请检查连接和工单记录。');
+  } finally {
+    busy = false;
+    controls();
+    poll();
+  }
+}
+document.querySelectorAll('[data-tab]').forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      if (busy || tab === btn.dataset.tab) return;
+      tab = btn.dataset.tab;
+      render();
+    }),
+);
+$('#accept').onclick = () => action('accept');
+$('#close').onclick = () => action('close');
+$('#reply').oninput = (event) => {
+  drafts.set(selected, event.target.value);
+  warn();
+  controls();
+};
+$('#reply').onkeydown = (event) => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    action('reply');
+  }
+};
+$('#composer').onsubmit = (event) => {
+  event.preventDefault();
+  action('reply');
+};
+poll();
+setInterval(poll, 1500);
+
+</script>
+<script>
+'use strict';
+(() => {
+  const trigger = document.getElementById('open-news');
+  if (!trigger || document.getElementById('news-editor')) return;
+  const box = document.createElement('dialog');
+  box.id = 'news-editor';
+  box.setAttribute('aria-labelledby', 'news-title');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  document.body.append(box);
+  const kinds = {offer:'店内推荐', event:'活动', notice:'通知'};
+  const topics = {dining:'酒店餐饮', tea:'茶文化与展览', breakfast:'早餐', gym:'健身房', service:'客房服务', desk:'联系前台'};
+  const messages = {
+    private_data:'请移除证件、联系方式或外链。',
+    invalid:'请核对中英文内容、字数与关联服务。',
+    limit:'动态数量已达上限，请编辑已有内容。',
+    conflict:'其他窗口已修改这条动态。请复制需要保留的内容，返回列表刷新后再编辑。'
+  };
+  const options = map => Object.entries(map).map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('');
+  // Only fixed labels go in the template. All staff-entered content uses textContent/value.
+  box.innerHTML = `
+    <div class="ne-bar">
+      <div><div class="ne-eyebrow">HOTEL NEWS</div><h2 id="news-title">酒店动态</h2></div>
+      <button id="news-close" type="button" aria-label="关闭酒店动态">×</button>
+    </div>
+    <p class="ne-note">独立演示 · 发布内容仅在本机住客页展示，不会发往酒店或外部平台。</p>
+    <div id="news-feedback" role="status" aria-live="polite"></div>
+    <div id="news-overview">
+      <div class="ne-bar"><span id="news-count"></span><div class="ne-actions">
+        <button id="news-refresh">刷新</button><button id="news-new" class="ne-main">＋ 新建动态</button>
+      </div></div>
+      <div id="news-list"></div>
+    </div>
+    <form id="news-form" autocomplete="off" hidden>
+      <div id="news-fields">
+        <div class="ne-pair">
+          <label>内容类别<select id="news-kind" name="kind">${options(kinds)}</select></label>
+          <label>关联服务<select id="news-topic" name="topic">${options(topics)}</select></label>
+        </div>
+        <div class="ne-pair">
+          <div>
+            <label>中文标题<input id="news-zh" name="zh" maxlength="32" placeholder="最多 32 字" required></label>
+            <label>中文正文<textarea id="news-bodyZh" name="bodyZh" maxlength="280" rows="5" required placeholder="说明本店提供的服务、地点和适用条件，最多 280 字"></textarea></label>
+          </div>
+          <div>
+            <label>英文标题<input id="news-en" name="en" maxlength="80" placeholder="Up to 80 characters" required lang="en"></label>
+            <label>英文正文<textarea id="news-bodyEn" name="bodyEn" maxlength="600" rows="5" required lang="en" placeholder="Include the venue and terms. Up to 600 characters."></textarea></label>
+          </div>
+        </div>
+        <p class="ne-note">仅填写本酒店的内容。请核实活动和优惠条件，勿填写证件、联系方式或外部链接。</p>
+      </div>
+      <div id="news-sample" hidden></div>
+      <div class="ne-bottom">
+        <button type="button" id="news-back">返回列表</button>
+        <div class="ne-actions">
+          <button type="button" id="news-preview">双语预览</button>
+          <button type="submit" id="news-save">保存草稿</button>
+          <button type="button" id="news-publish" class="ne-main">发布到住客端</button>
+        </div>
+      </div>
+    </form>`;
+  const el = id => box.querySelector('#news-'+id);
+  const form = el('form');
+  let busy=false, current=null, dirty=false;
+  function node(tag,text,cls='') {
+    const n=document.createElement(tag);
+    n.textContent=text;
+    n.className=cls;
+    return n;
+  }
+  function status(message='',error=false) {
+    el('feedback').textContent=message;
+    el('feedback').classList.toggle('ne-bad',error);
+    if(error) box.scrollTop=0;
+  }
+  function rows(items) {
+    current=null;
+    dirty=false;
+    form.reset();
+    form.hidden=true;
+    el('overview').hidden=false;
+    el('title').textContent='酒店动态';
+    el('count').textContent=items.filter(x=>x.live).length+' 条展示中 · 共 '+items.length+' 条';
+    const list=el('list');
+    list.replaceChildren();
+    if (!items.length) list.append(node('p','还没有动态，试试添加本店服务推荐。','ne-note'));
+    for (const item of items) {
+      const row=node('article','','ne-item');
+      const copy=node('div','','ne-copy');
+      const meta=node('div','','ne-meta');
+      const badge=node('span',item.live?'展示中':'未发布',item.live?'ne-live':'ne-off');
+      meta.append(badge,node('span',kinds[item.kind]),node('span',item.stamp));
+      copy.append(meta,node('h3',item.zh),node('p',item.en));
+      const actions=node('div','','ne-actions');
+      const edit=node('button','编辑'), toggle=node('button',item.live?'下架':'发布');
+      edit.dataset.edit=item.id;
+      toggle.dataset.toggle=item.id;
+      edit.onclick=()=>editItem(item);
+      toggle.onclick=()=>request({...item,live:!item.live});
+      actions.append(edit,toggle);
+      row.append(copy,actions);
+      list.append(row);
+    }
+    box.scrollTop=0;
+  }
+  async function request(entry) {
+    if (busy) return;
+    const currentWasDraft=!!current && !current.live;
+    busy=true;
+    box.setAttribute('aria-busy','true');
+    status(entry?'正在保存…':'正在读取…');
+    const disabled=Array.from(box.querySelectorAll('input,button,select,textarea'));
+    disabled.forEach(n=>n.disabled=true);
+    try {
+      const init={cache:'no-store',signal:AbortSignal.timeout(8000)};
+      if(entry) {
+        const {id,kind,zh,en,bodyZh,bodyEn,topic,live,rev}=entry;
+        Object.assign(init,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({id,kind,zh,en,bodyZh,bodyEn,topic,live,rev})});
+      }
+      const res=await fetch('/api/news',init);
+      const data=await res.json();
+      if(!res.ok || !Array.isArray(data.items))throw new Error(data.error);
+      rows(data.items);
+      status(!entry?'':entry.live?'已发布，可在本机住客页查看。':currentWasDraft?'已保存，未发布。':'已下架，住客页不再展示。');
+    } catch(err) {
+      status(messages[err.message] || (entry?'未确认保存结果，请返回列表刷新核对。':'读取失败，请检查本机服务后刷新。'),true);
+    } finally {
+      busy=false;
+      disabled.forEach(n=>n.disabled=false);
+      box.removeAttribute('aria-busy');
+    }
+  }
+  function editItem(item) {
+    status();
+    current=item;
+    dirty=false;
+    el('overview').hidden=true;
+    form.hidden=false;
+    el('title').textContent=item.id?'编辑动态':'新建动态';
+    for (const key of ['kind','topic','zh','en','bodyZh','bodyEn'])el(key).value=item[key]||'';
+    el('save').textContent=item.live?'保存并更新':'保存草稿';
+    el('save').classList.toggle('ne-main',!!item.live);
+    el('publish').hidden=!!item.live;
+    showPreview(false);
+    el('zh').focus();
+  }
+  function draft() {
+    if(!current || busy || !form.reportValidity())return;
+    const entry={id:current.id,rev:current.rev,live:current.live};
+    for(const key of ['kind','topic','zh','en','bodyZh','bodyEn']){
+      const value=el(key).value.trim();
+      if(!value){status('请完整填写双语内容。',true);el(key).focus();return;}
+      if(/https?:|www\.|@|(?:\d[.( )+-]*){6}|护照号|身份证号|证件号|微信号|passport number|id number|(?:[a-z0-9-]+\.)+(?:com|org|net|cn|io|co|edu)\b/i.test(value.normalize('NFKC'))){
+        status(messages.private_data,true);el(key).focus();return;
+      }
+      entry[key]=value;
+    }
+    return entry;
+  }
+  function showPreview(on) {
+    status();
+    if(on) {
+      const item=draft();
+      if(!item)return;
+      const panel=el('sample');
+      panel.replaceChildren(node('div',kinds[item.kind]+' · '+topics[item.topic],'ne-eyebrow'));
+      for(const [title,body,lang] of [[item.zh,item.bodyZh,'zh-CN'],[item.en,item.bodyEn,'en']]){
+        const block=node('article','','ne-card');
+        block.lang=lang;
+        block.append(node('h3',title),node('p',body));
+        panel.append(block);
+      }
+    }
+    el('fields').hidden=on;
+    el('sample').hidden=!on;
+    el('preview').textContent=on?'继续编辑':'双语预览';
+    box.scrollTop=0;
+  }
+  function leave() {
+    return !busy && (!dirty || window.confirm('当前改动尚未保存，放弃本次编辑吗？'));
+  }
+  form.oninput=()=>{dirty=true;status()};
+  form.onsubmit=e=>{e.preventDefault();const d=draft();if(d)request(d)};
+  el('publish').onclick=()=>{const d=draft();if(d)request({...d,live:true})};
+  el('preview').onclick=()=>showPreview(el('sample').hidden);
+  el('new').onclick=()=>editItem({id:'',rev:0,live:false,kind:'offer',topic:'dining'});
+  el('refresh').onclick=()=>request();
+  el('back').onclick=()=>{if(leave()){form.hidden=true;el('overview').hidden=false;dirty=false;el('title').textContent='酒店动态';request()}};
+  el('close').onclick=()=>{if(leave())box.close()};
+  box.oncancel=e=>{if(!leave())e.preventDefault()};
+  trigger.onclick=()=>{if(!box.open){rows([]);box.showModal();request()}};
+  if(new URLSearchParams(location.search).get('panel')==='news')trigger.click();
+})();
+
+</script>
+</body>
 </html>
